@@ -1,0 +1,3786 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>에스와이(SY)글로벌 공식 홈페이지</title>
+  <style>
+    /*
+      Off-phone look options:
+      1. Embossed charcoal-and-gold executive business card & brass lobby plaque (deep obsidian charcoal #11141B, brushed gold #D4AF37, warm ivory #F4F1EA)
+      2. Clean white architectural blueprint binder (light slate + cobalt ink)
+      3. Industrial corrugated steel & safety amber signage (dark zinc + amber)
+      Chosen: #1 — Matches the actual SY Global dark-back business card & logo asset directly, giving immediate executive trust for a former city councilman's multi-business brand.
+    */
+    :root {
+      --bg: #101319;
+      --bg-elev: #171B24;
+      --bg-card: #1C212C;
+      --line: rgba(212, 175, 55, 0.22);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --gold: #D8B450;
+      --gold-bright: #F0D278;
+      --text: #F5F2EB;
+      --muted: #B8B2A6;
+      --dim: #8A857C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 520px at 50% -10%, rgba(216, 180, 80, 0.14), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky minimal nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(16, 19, 25, 0.86);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 12px;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mini img { height: 22px; width: auto; display: block; }
+    /* Hero */
+    .hero {
+      padding: 46px 0 38px;
+      text-align: center;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .hero-logo {
+      width: min(210px, 52vw);
+      height: auto;
+      margin: 0 auto 18px;
+      display: block;
+      filter: drop-shadow(0 8px 24px rgba(216, 180, 80, 0.16));
+    }
+    .hero h1 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(28px, 6.2vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 12px;
+    }
+    .hero p.lead {
+      font-size: clamp(15px, 3.6vw, 18px);
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 22px;
+    }
+    .keyword-strip {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.11em;
+      color: var(--gold);
+      margin-bottom: 26px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: inline-block;
+      max-width: 100%;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, #E2BE5B, #BA9333);
+      color: #14120C;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    /* Sections */
+    section { padding: 40px 0; border-bottom: 1px solid var(--line-soft); }
+    section:last-of-type { border-bottom: none; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(22px, 4.8vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .sec-head p { color: var(--muted); font-size: 14px; }
+
+    /* 9 Business Grid */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .biz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+    .biz-card:active { transform: scale(0.985); }
+    .biz-card.open {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(216, 180, 80, 0.1), var(--bg-card));
+    }
+    .biz-key {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .biz-plus {
+      font-family: "Pretendard", sans-serif;
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .biz-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .biz-short { font-size: 13px; color: var(--muted); }
+    .biz-detail {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 13.5px;
+      color: #DDD8CE;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .biz-card.open .biz-detail { display: block; }
+    .biz-card.open .biz-plus { color: var(--gold-bright); }
+
+    /* Media Channels */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .channel-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .channel-box h3 { font-size: 19px; font-weight: 700; }
+    .channel-box p { font-size: 14px; color: var(--muted); flex: 1; }
+    .channel-box .meta { font-size: 13px; color: var(--gold); }
+
+    /* About CEO */
+    .about-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .about-box { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px; }
+    }
+    .about-name {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .about-name span { color: var(--gold-bright); }
+    .career-list { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+    .career-list li { padding-left: 14px; position: relative; }
+    .career-list li::before {
+      content: "·";
+      color: var(--gold);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Contact Table */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 700px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+    .info-row {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .info-label { font-size: 12.5px; color: var(--gold); margin-bottom: 3px; font-weight: 600; }
+    .info-val { font-size: 15px; color: var(--text); word-break: keep-all; }
+    .info-val a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--line); }
+
+    .note-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(216, 180, 80, 0.08);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .note-box strong { color: var(--gold-bright); }
+
+    /* Inquiry topic selector */
+    .inquiry-box {
+      margin-top: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 16px;
+    }
+    .inquiry-box-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .topic-chip {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .topic-chip:active { transform: scale(0.96); }
+    .topic-chip.active {
+      border-color: var(--gold);
+      background: rgba(216, 180, 80, 0.18);
+      color: var(--gold-bright);
+    }
+    .template-out {
+      background: #0D1016;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+      user-select: text;
+    }
+    .template-hint {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--dim);
+    }
+    .send-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-send {
+      min-height: 46px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-send:active { transform: scale(0.98); }
+    .btn-sms {
+      background: linear-gradient(135deg, #D8B450, #B58A22);
+      color: #0B0D12;
+      border: 1px solid #E5C76B;
+    }
+    .btn-mail {
+      background: rgba(216,180,80,0.14);
+      color: var(--gold-bright);
+      border: 1px solid #C9A23F;
+    }
+    .action-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-copy, .btn-save {
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-copy {
+      background: rgba(255,255,255,0.06);
+      color: #F3EFE6;
+      border: 1px solid var(--line);
+    }
+    .btn-copy:active, .btn-save:active { transform: scale(0.98); }
+    .btn-save {
+      background: rgba(255,255,255,0.04);
+      color: var(--gold-bright);
+      border: 1px solid var(--line);
+    }
+    .btn-copy.done {
+      background: #1E6B4F;
+      border-color: #34D399;
+      color: #ECFDF5;
+    }
+    .inq-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .inq-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-bright);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .inq-field input, .inq-field textarea, .inq-field select {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0D1016;
+      color: #F4EFE6;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .inq-field select {
+      cursor: pointer;
+      padding-right: 24px;
+    }
+    .email-picker {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr);
+      gap: 6px;
+      align-items: center;
+    }
+    .email-at {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      user-select: none;
+    }
+    .email-custom-wrap {
+      margin-top: 6px;
+      display: none;
+    }
+    .email-custom-wrap.show { display: block; }
+    .email-preview {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--gold);
+      min-height: 16px;
+    }
+    @media (max-width: 360px) {
+      .email-picker {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 4px;
+      }
+      .inq-field input, .inq-field select { padding: 10px 8px; font-size: 13px; }
+    }
+    .inq-field textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .inq-field input::placeholder, .inq-field textarea::placeholder { color: #7E8490; }
+    .attach-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--line);
+      background: rgba(255,255,255,0.02);
+    }
+    .attach-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .attach-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .attach-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: rgba(216, 180, 80, 0.14);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .attach-btn input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .attach-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .attach-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #0D1016;
+      border: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: #E7E1D6;
+    }
+    .attach-thumb {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex: 0 0 auto;
+    }
+    .attach-meta { flex: 1; min-width: 0; }
+    .attach-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .attach-size { font-size: 11px; color: var(--dim); }
+    .attach-del {
+      background: transparent;
+      border: none;
+      color: #F87171;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .attach-note {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--dim);
+      line-height: 1.45;
+    }
+
+    /* 카고수 자동 견적·계약·입금 확인 위저드 */
+    .cg-wrap {
+      background: linear-gradient(180deg, rgba(216,180,80,0.07), rgba(28,33,44,0.92) 38%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .cg-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .cg-step {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: rgba(13,16,22,0.7);
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      font-weight: 600;
+    }
+    .cg-step strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .cg-block { margin-bottom: 16px; }
+    .cg-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .cg-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cg-chip {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .cg-chip small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--dim);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .cg-chip.active {
+      border-color: var(--gold);
+      background: rgba(216,180,80,0.18);
+      color: var(--text);
+    }
+    .cg-chip.active small { color: var(--gold-bright); }
+    .cg-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .cg-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cg-field input, .cg-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .cg-warn {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(240,180,80,0.35);
+      background: rgba(240,180,80,0.08);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      display: none;
+    }
+    .cg-summary {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0D1016;
+      border: 1px solid var(--line);
+    }
+    .cg-sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cg-sum-total {
+      border-top: 1px solid var(--line-soft);
+      margin-top: 8px;
+      padding-top: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .cg-checks {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .cg-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .cg-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+    }
+    /* (선택) 취득세 감면·면세 해당 여부 — 감면 참고 확인용, 미체크 가능 */
+    .cg-tax {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(216,180,80,0.24);
+      background: rgba(216,180,80,0.04);
+    }
+    .cg-tax-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 5px;
+    }
+    .cg-tax-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      word-break: keep-all;
+      margin-bottom: 9px;
+    }
+    .cg-tax-list { display: grid; gap: 8px; }
+    .cg-tax-item { display: grid; gap: 6px; }
+    .cg-tax-item .cg-check { color: var(--text); font-weight: 600; }
+    .cg-tax-item .cg-check strong { font-weight: 700; }
+    .cg-tax-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-left: 26px;
+    }
+    .cg-tax-opts .cg-chip {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .cg-tax-hint {
+      flex-basis: 100%;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    /* 장애인 구 급수별 선택 칩 — 390px 4열 그리드 2줄 · 터치 높이 44px 이상 */
+    #cgTaxDisabledOpts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding-left: 0;
+    }
+    #cgTaxDisabledOpts .cg-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 4px 2px;
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #cgTaxDisabledOpts .cg-tax-hint {
+      grid-column: 1 / -1;
+    }
+    /* 탁송 · 등록 희망 지역 입력 필드 보조 안내 */
+    .cg-inputs .cg-field label small {
+      color: var(--dim);
+      font-weight: 500;
+    }
+    /* 중고차 시세 조회용 보유 차량번호 조건부 입력 박스 */
+    .cg-usedcar {
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px dashed rgba(216,180,80,0.34);
+      background: rgba(216,180,80,0.05);
+    }
+    .cg-usedcar-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .cg-usedcar .cg-field label {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .cg-usedcar .cg-field label small {
+      color: var(--dim);
+      font-weight: 500;
+    }
+    .cg-usedcar .cg-field input {
+      min-height: 44px;
+      padding: 0 11px;
+      font-size: 14px;
+    }
+    .cg-usedcar-note {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    /* 보험다모아 공식 비교 바로가기 안내 박스 (보험료 참고 안내 희망 체크 시 표시) */
+    .cg-inslink {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px dashed rgba(216,180,80,0.34);
+      background: rgba(216,180,80,0.05);
+    }
+    .cg-inslink-guide {
+      margin: 0 0 9px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .cg-inslink-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #D8B450, #B58A22);
+      color: #0B0D12;
+      border: 1px solid #E5C76B;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      line-height: 1.3;
+      word-break: keep-all;
+      transition: transform 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cg-inslink-btn:active { transform: scale(0.98); }
+    .cg-inslink-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    /* (선택) 추가 안내 접이식 아코디언 — 중고차·보험·세금 감면·탁송/등록 */
+    .cg-fold {
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(216,180,80,0.30);
+      background: rgba(216,180,80,0.05);
+      overflow: hidden;
+    }
+    .cg-fold.has-selection { border-color: rgba(216,180,80,0.52); }
+    .cg-fold > summary.cg-fold-head {
+      list-style: none;
+      cursor: pointer;
+      min-height: 52px;
+      padding: 11px 38px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cg-fold > summary.cg-fold-head::-webkit-details-marker { display: none; }
+    .cg-fold > summary.cg-fold-head::after {
+      content: "▾";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-bright);
+      font-size: 15px;
+      line-height: 1;
+    }
+    .cg-fold[open] > summary.cg-fold-head::after { content: "▴"; }
+    .cg-fold > summary.cg-fold-head:active { background: rgba(216,180,80,0.10); }
+    .cg-fold-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .cg-fold-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .cg-fold-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(216,180,80,0.26);
+      background: rgba(216,180,80,0.08);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .cg-fold-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0B0D12;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .cg-fold-count[hidden] { display: none; }
+    .cg-fold-body {
+      padding: 2px 12px 14px;
+      border-top: 1px solid rgba(216,180,80,0.18);
+    }
+    /* 달력형 날짜·시간 선택 (숙박 예약 스타일) */
+    .cg-cal {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+    }
+    .cg-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cg-cal-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .cg-cal-nav {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cg-cal-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+    .cg-cal-weekdays, .cg-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cg-cal-weekdays div {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0;
+      font-weight: 600;
+    }
+    .cg-cal-weekdays .sun { color: #f08a8a; }
+    .cg-cal-weekdays .sat { color: #8ab8f0; }
+    .cg-cal-day {
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+    .cg-cal-day.sun, .cg-cal-day.holiday { color: #f08a8a; }
+    .cg-cal-day.sat { color: #8ab8f0; }
+    .cg-cal-day small { font-size: 9px; opacity: 0.8; margin-top: 2px; }
+    .cg-cal-day.today { border-color: rgba(216,180,80,0.55); }
+    .cg-cal-day.selected {
+      background: var(--gold);
+      color: #121212 !important;
+      font-weight: 800;
+      border-color: var(--gold-bright);
+    }
+    .cg-cal-day:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+    /* 예약 마감(날짜·시간대) 표시 */
+    .cg-cal-day.blocked {
+      background: rgba(240,110,110,0.10);
+      border-color: rgba(240,110,110,0.30);
+      color: #d9a3a3;
+    }
+    .cg-cal-day.blocked:disabled { opacity: 0.78; }
+    .cg-cal-day.partial {
+      border-color: rgba(240,180,80,0.50);
+      background: rgba(240,180,80,0.07);
+    }
+    .cg-cal-day .cg-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 1px;
+      padding: 0 3px;
+      border-radius: 4px;
+      letter-spacing: -0.2px;
+    }
+    .cg-badge-full { background: rgba(240,110,110,0.92); color: #1a0808; }
+    .cg-badge-part { background: rgba(240,180,80,0.95); color: #1a1200; }
+    .cg-chip.blocked {
+      opacity: 0.8;
+      cursor: not-allowed;
+      background: rgba(240,110,110,0.08);
+      border-color: rgba(240,110,110,0.30);
+      color: #d9a3a3;
+    }
+    .cg-chip .cg-chip-badge {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(240,110,110,0.92);
+      color: #1a0808;
+      vertical-align: middle;
+    }
+    /* 🔒 대표님 전용 일정 관리 (owner 확인 시에만 표시) */
+    .cg-admin {
+      margin-top: 12px;
+      border: 1px solid rgba(216,180,80,0.35);
+      border-radius: 12px;
+      background: rgba(216,180,80,0.05);
+      padding: 10px 12px;
+    }
+    .cg-admin-toggle {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid rgba(216,180,80,0.45);
+      background: rgba(216,180,80,0.12);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+    .cg-admin-toggle::after { content: "▾"; font-size: 12px; }
+    .cg-admin-toggle[aria-expanded="true"]::after { content: "▴"; }
+    .cg-admin-body { margin-top: 10px; }
+    .cg-admin-date { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .cg-admin-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; }
+    .cg-admin-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cg-admin-chip {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .cg-admin-chip.on {
+      border-color: rgba(240,110,110,0.75);
+      background: rgba(240,110,110,0.20);
+      color: #ffd9d9;
+      font-weight: 800;
+    }
+    .cg-admin-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+    .cg-admin-note {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .cg-admin-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .cg-admin-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cg-admin-btn.danger { border-color: rgba(240,110,110,0.5); color: #ffb3b3; background: rgba(240,110,110,0.10); }
+    .cg-admin-msg { min-height: 18px; margin-top: 6px; font-size: 12px; color: var(--gold-bright); }
+    .cg-admin-msg.err { color: #ff9a9a; }
+    .cg-admin-list { display: grid; gap: 6px; }
+    .cg-admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .cg-admin-item-main { min-width: 0; flex: 1 1 auto; word-break: break-word; }
+    .cg-admin-item-date { font-weight: 700; }
+    .cg-admin-kind {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .cg-admin-kind.booked { background: rgba(216,180,80,0.25); color: var(--gold-bright); }
+    .cg-admin-kind.personal { background: rgba(160,170,190,0.2); color: #c6cdd8; }
+    .cg-admin-item-note { color: var(--muted); font-size: 12px; }
+    .cg-admin-item .cg-admin-btn { min-height: 38px; padding: 0 10px; font-size: 12px; flex: 0 0 auto; }
+    .cg-admin-empty { font-size: 12.5px; color: var(--muted); padding: 6px 2px; }
+    .cg-admin-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .cg-cal-picked {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(216,180,80,0.08);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .cg-cal-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cg-bank {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--line);
+      background: rgba(216,180,80,0.06);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      user-select: text;
+    }
+    .cg-bank strong { color: var(--gold-bright); }
+    /* 카고수 진행 순서 (무료 선접수 → 확정 안내 → 입금 확정) */
+    .cg-flow {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--line);
+      background: rgba(216,180,80,0.06);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .cg-flow-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .cg-flow-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .cg-flow-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cg-flow-num {
+      flex: 0 0 auto;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .cg-flow-list strong { color: var(--text); font-weight: 700; }
+    .cg-flow-free { color: var(--gold-bright); font-weight: 700; }
+    .cg-flow-list em { font-style: normal; color: var(--muted); }
+    .cg-flow-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .cg-flow-note strong { color: var(--gold-bright); }
+    .cg-flow-sub {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .cg-flow-bullets .cg-flow-num { font-size: 13px; }
+    .cg-legal {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.55;
+    }
+
+    /* 카고수 정가표 · 예상 비용 자동 계산 */
+    .cg-price-card {
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(216,180,80,0.10), rgba(13,16,22,0.92) 55%);
+      padding: 16px;
+    }
+    .cg-price-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .cg-price-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .cg-price-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      border: 1px solid rgba(216,180,80,0.45);
+      background: rgba(216,180,80,0.12);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .cg-price-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cg-price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .cg-price-table th, .cg-price-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: right;
+      vertical-align: middle;
+    }
+    .cg-price-table th:first-child, .cg-price-table td:first-child {
+      text-align: left;
+      padding-left: 0;
+      padding-right: 8px;
+      line-height: 1.35;
+    }
+    .cg-price-table th.amt, .cg-price-table td.amt {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .cg-price-table thead th {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cg-price-table thead th.weekend { color: #f0b0a0; }
+    .cg-price-table tbody td.amt { font-weight: 700; }
+    .cg-price-table tbody td.weekend-amt { color: #f3c1b4; }
+    .cg-price-table tr.pkg-row td {
+      color: var(--gold-bright);
+      font-weight: 800;
+      background: rgba(216,180,80,0.08);
+    }
+    .cg-price-table tr.save-row td {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cg-price-table tbody tr:last-child td { border-bottom: 0; }
+    .cg-price-sub {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .cg-price-sub { word-break: keep-all; }
+    .cg-price-sub small { font-weight: 500; color: var(--muted); }
+    .cg-zone-list {
+      list-style: none;
+      margin: 6px 0 0;
+      display: grid;
+      gap: 5px;
+    }
+    .cg-zone-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 8px;
+      align-items: baseline;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cg-zone-list li strong { color: var(--text); font-weight: 700; }
+    .cg-zone-list li em {
+      font-style: normal;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .cg-zone-list li span {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      color: var(--dim);
+      word-break: keep-all;
+    }
+    .cg-price-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .cg-price-note strong { color: var(--gold-bright); }
+    .cg-price-diff {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(216,180,80,0.10);
+      border: 1px dashed rgba(216,180,80,0.45);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #F3D9A0;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    /* 카고수 자주 묻는 질문 (Q&A) 아코디언 */
+    .cg-faq {
+      margin-bottom: 18px;
+      border: 1px solid rgba(216,180,80,0.35);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(216,180,80,0.08), rgba(13,16,22,0.95));
+      padding: 14px;
+    }
+    .cg-faq-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .cg-faq-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .cg-faq-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cg-faq-item {
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: rgba(13,16,22,0.72);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .cg-faq-item:first-of-type { margin-top: 0; }
+    .cg-faq-item > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .cg-faq-item > summary:active { background: rgba(216,180,80,0.07); }
+    .cg-faq-item > summary::-webkit-details-marker { display: none; }
+    .cg-faq-item > summary::after {
+      content: "▾";
+      flex: 0 0 auto;
+      margin-left: auto;
+      margin-top: 4px;
+      color: var(--gold-bright);
+      font-size: 14px;
+      line-height: 1;
+    }
+    .cg-faq-item[open] > summary::after { content: "▴"; }
+    .cg-faq-item[open] > summary { color: var(--gold-bright); }
+    .cg-faq-q {
+      flex: 0 0 auto;
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+    .cg-faq-qt { flex: 1 1 auto; min-width: 0; }
+    .cg-faq-a {
+      margin: 0 14px;
+      padding: 12px 0 14px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #DDD7CB;
+      word-break: keep-all;
+    }
+    .cg-faq-a p { margin: 0; }
+    .cg-faq-a .cg-faq-reasons {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .cg-faq-a .cg-faq-reasons li { margin-top: 4px; }
+    .cg-faq-a .cg-faq-reasons li::marker { color: var(--gold-bright); }
+    .cg-faq-a .cg-faq-reasons strong { color: #F8F3E8; }
+
+    .cg-est {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(180deg, rgba(216,180,80,0.16), rgba(13,16,22,0.96) 70%);
+    }
+    .cg-est-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .cg-est-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.02em;
+    }
+    .cg-est-tag { font-size: 11.5px; color: var(--muted); }
+    .cg-est-amount {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .cg-est-amount strong { color: var(--gold-bright); }
+    .cg-est-amount small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .cg-est-extra {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f3c1b4;
+    }
+    .cg-est-detail {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .cg-est-split {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(216,180,80,0.10);
+      border: 1px dashed rgba(216,180,80,0.45);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .cg-est-split span { color: var(--gold-bright); }
+    .cg-est-nonface {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #9fd8b0;
+    }
+    .cg-est-assure {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12.5px;
+      color: var(--gold-bright);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .cg-est-paper-note {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(216,180,80,0.08);
+      border: 1px dashed rgba(216,180,80,0.38);
+      font-size: 12px;
+      font-weight: 600;
+      color: #F3D9A0;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    /* 전 코스 전액 일시불 · 사업자 계좌 공개 (2026-12-28) */
+    .cg-est-account {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(120, 190, 140, 0.10);
+      border: 1px solid rgba(120, 190, 140, 0.38);
+      word-break: keep-all;
+    }
+    .cg-est-acct-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9FD8B0;
+      margin-bottom: 5px;
+    }
+    .cg-est-acct-head span { font-weight: 600; color: var(--muted); }
+    .cg-est-acct-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cg-est-acct-info { min-width: 0; display: grid; gap: 2px; }
+    .cg-est-acct-info strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      user-select: all;
+      -webkit-user-select: all;
+      font-variant-numeric: tabular-nums;
+    }
+    .cg-est-acct-info span { font-size: 12px; color: var(--muted); }
+    .cg-acct-copy {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: rgba(216,180,80,0.16);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cg-acct-copy:active { transform: scale(0.97); }
+    .cg-acct-copy.done { background: rgba(120,190,140,0.22); border-color: #7EC89A; color: #D7F0DD; }
+    .cg-est-acct-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+    /* 결제 방식 선택 (계좌이체 / 신용카드·간편결제) — 2026-12-28 */
+    .cg-pay-select {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line-soft);
+      word-break: keep-all;
+    }
+    .cg-pay-select-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .cg-pay-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cg-pay-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      cursor: pointer;
+      word-break: keep-all;
+      transition: all 0.15s ease;
+    }
+    .cg-pay-btn small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+    .cg-pay-btn.active {
+      border-color: var(--gold);
+      background: rgba(216,180,80,0.18);
+      color: var(--text);
+    }
+    .cg-pay-btn.active small { color: var(--gold-bright); }
+    .cg-pay-btn:active { transform: scale(0.98); }
+    .cg-est-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(216,180,80,0.08);
+      border: 1px solid rgba(216,180,80,0.45);
+      word-break: keep-all;
+    }
+    .cg-est-card[hidden], .cg-est-account[hidden], .cg-flow-account[hidden],
+    .cg-payapp-link[hidden], .cg-flow-card-note[hidden],
+    #cgBankStep4Acct[hidden], #cgBankStep4Card[hidden] { display: none; }
+    .cg-est-card-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 5px;
+    }
+    .cg-est-card-head span { font-weight: 600; color: var(--muted); }
+    .cg-est-card-body {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .cg-est-card-note {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cg-payapp-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 8px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: rgba(216,180,80,0.22);
+      color: var(--gold-bright);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .cg-payapp-link:active { transform: scale(0.98); }
+    /* 페이앱 4코스 정적 결제 링크 + 복사 버튼 (2026-12-28) */
+    .cg-payapp-base { margin-top: 2px; }
+    .cg-payapp-base[hidden], .cg-payapp-copy[hidden] { display: none; }
+    .cg-payapp-amt {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .cg-payapp-amt strong { font-size: 14px; }
+    .cg-payapp-copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 6px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cg-payapp-copy:active { transform: scale(0.98); }
+    .cg-payapp-copy.done { border-color: var(--gold); color: var(--gold-bright); }
+    .cg-flow-card-note {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(216,180,80,0.08);
+      border-color: rgba(216,180,80,0.45);
+    }
+    .cg-est-stepnote {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(216,180,80,0.12);
+      border: 1px solid rgba(216,180,80,0.5);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .cg-est-stepnote[hidden], .cg-est-adjust[hidden] { display: none; }
+    .cg-est-adjust { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+    .cg-course-block { border: 1px solid rgba(216,180,80,0.35); background: rgba(216,180,80,0.05); }
+    .cg-course-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cg-course-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      min-width: 0;
+    }
+    .cg-course-chip strong { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .cg-course-chip em { font-style: normal; font-size: 15.5px; font-weight: 800; color: var(--gold-bright); }
+    .cg-course-chip small { white-space: normal; line-height: 1.35; }
+    .cg-course-chip.active strong { color: var(--gold-bright); }
+    .cg-flow-account {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(120, 190, 140, 0.10);
+      border: 1px solid rgba(120, 190, 140, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cg-flow-acct-info { min-width: 0; display: grid; gap: 1px; }
+    .cg-flow-acct-label { font-size: 11px; font-weight: 700; color: #9FD8B0; }
+    .cg-flow-acct-info strong { font-size: 14px; color: var(--text); user-select: all; -webkit-user-select: all; }
+    .cg-flow-acct-holder { font-size: 11.5px; color: var(--muted); }
+    /* 카고수 자료 수령 방법 (문자+이메일 기본 · 종이 인쇄물 우편 추가) */
+    .cg-receipt {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.03);
+    }
+    .cg-receipt-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .cg-receipt-default {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(120, 190, 140, 0.10);
+      border: 1px solid rgba(120, 190, 140, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .cg-receipt-default strong { color: #D7F0DD; font-weight: 800; }
+    .cg-receipt-default em { font-style: normal; color: #9FD8B0; font-weight: 700; }
+    .cg-receipt-default small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .cg-receipt-paper {
+      margin: 8px 0 0;
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      font-size: 13px;
+    }
+    .cg-receipt-paper strong { color: var(--text); font-weight: 800; }
+    .cg-receipt-paper.checked { border-color: var(--gold); background: rgba(216,180,80,0.12); }
+    .cg-receipt-paper .cg-receipt-sub { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .cg-addr {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .cg-addr[hidden] { display: none; }
+    .cg-addr label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .cg-addr input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .cg-addr input::placeholder { color: #7E8490; }
+    .cg-addr-zip-line { display: flex; gap: 8px; align-items: stretch; }
+    .cg-addr-zip-line input { flex: 1 1 auto; min-width: 0; }
+    .cg-addr-search {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--gold);
+      background: rgba(216,180,80,0.18);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cg-addr-search:active { transform: scale(0.98); }
+    .cg-addr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .cg-addr-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+    .cg-addr-note.err { color: #F3C1B4; }
+    /* 동행 미팅 장소 (3·4단계·패키지 현장 이동 시) — 7번 .cg-block */
+    #cgMeetBox[hidden] { display: none; }
+    .cg-meet-opts { display: grid; gap: 6px; }
+    .cg-meet-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .cg-meet-opt input { width: 18px; height: 18px; accent-color: var(--gold); flex: 0 0 auto; margin: 0; }
+    .cg-meet-opt.on { border-color: var(--gold); background: rgba(216,180,80,0.12); }
+    .cg-meet-field { margin-top: 8px; }
+    .cg-meet-field[hidden] { display: none; }
+    .cg-meet-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .cg-meet-field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-soft);
+      background: #0D1016;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .cg-meet-field input::placeholder { color: #7E8490; }
+    @media (max-width: 420px) {
+      .cg-price-card { padding: 12px; }
+      .cg-price-table { font-size: 12.5px; }
+      .cg-est { padding: 14px 12px; }
+      .cg-est-amount { font-size: 21px; }
+    }
+
+    /* 자격·인증·수상 갤러리 + 라이트박스 */
+    .cert-gallery { border-radius: 14px; }
+    .cert-gallery.flash { animation: certFlash 1.4s ease; }
+    @keyframes certFlash {
+      0% { box-shadow: 0 0 0 2px var(--gold-bright); background: rgba(216, 180, 80, 0.09); }
+      100% { box-shadow: 0 0 0 0 rgba(216, 180, 80, 0); background: transparent; }
+    }
+    .cert-subhead {
+      margin: 26px 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .cert-card:active { transform: scale(0.97); }
+    .cert-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(216,180,80,0.12);
+    }
+    .cert-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: #141820;
+    }
+    .cert-body {
+      padding: 9px 10px 10px;
+    }
+    .cert-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 3px;
+    }
+    .cert-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .cert-meta {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(6,8,12,0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(94vw, 680px);
+      max-height: 76vh;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: contain;
+    }
+    .lb-cap {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text);
+      max-width: 560px;
+    }
+    .lb-cap small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .lb-close {
+      margin-top: 12px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 600px) {
+      .cg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .sample-box {
+      background: linear-gradient(180deg, rgba(216,180,80,0.08), rgba(13,16,22,0.95));
+      border: 1px solid rgba(216,180,80,0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .sample-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .sample-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .sample-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0B0D12;
+      background: var(--gold-bright);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sample-sub {
+      font-size: 12.5px;
+      color: #C7C0B4;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .sample-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .sample-tab {
+      min-height: 44px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0D1016;
+      color: #C7C0B4;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .sample-tab small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+    .sample-tab.active {
+      border-color: var(--gold-bright);
+      background: rgba(216,180,80,0.2);
+      color: var(--gold-bright);
+    }
+    .sample-panel { display: none; }
+    .sample-panel.active { display: block; }
+    .sample-card {
+      background: #0D1016;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #E7E1D6;
+      line-height: 1.55;
+    }
+    .sample-card h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: #F8F3E8;
+    }
+    .sample-kv {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 10px;
+      margin: 6px 0 8px;
+      font-size: 12px;
+    }
+    .sample-kv strong { color: var(--gold-bright); }
+    .sample-table-wrap { overflow-x: auto; margin: 8px 0; }
+    .sample-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      min-width: 290px;
+    }
+    .sample-table th, .sample-table td {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 6px 7px;
+      text-align: left;
+    }
+    .sample-table th {
+      background: rgba(216,180,80,0.12);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .sample-table td.hi {
+      background: rgba(52,211,153,0.1);
+      color: #A7F3D0;
+      font-weight: 700;
+    }
+    .sample-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 12px;
+    }
+    .sample-list li { margin-bottom: 4px; }
+    .sample-value {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(52,211,153,0.08);
+      border: 1px solid rgba(52,211,153,0.28);
+      font-size: 12px;
+      color: #D1FAE5;
+      line-height: 1.45;
+    }
+    .sample-disclaimer {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--dim);
+      line-height: 1.45;
+    }
+    .offer-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .offer-head strong { font-size: 13px; }
+    .offer-head small { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+    .offer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 5px;
+    }
+    .offer-list > li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      margin: 0;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.45;
+    }
+    .offer-list .rnum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(216,180,80,0.16);
+      border: 1px solid rgba(216,180,80,0.5);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .offer-list strong { display: block; color: #F8F3E8; }
+    .offer-list .rsub { display: block; color: #C7C0B4; font-size: 0.92em; margin-top: 1px; }
+    .offer-list .rsub em { font-style: normal; color: var(--muted); }
+    .offer-list .tri-must { color: #A7F3D0; font-weight: 800; }
+    .offer-list .tri-opt { color: var(--gold-bright); font-weight: 800; }
+    .offer-list .tri-skip { color: #B9B2A6; font-weight: 800; }
+    .sample-note, .cg-faq-a .offer-note {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(216,180,80,0.07);
+      border: 1px dashed rgba(216,180,80,0.38);
+      font-size: 11.5px;
+      color: #E5D9B8;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding-top: 28px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    .domain-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    /* Hero 2-track gateway & Brand modal */
+    .hero-brand-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 10px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .hero-brand-btn:hover,
+    .hero-brand-btn:focus-visible {
+      background: rgba(216, 180, 80, 0.08);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .hero-brand-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #16140f;
+      border: 0;
+      background: linear-gradient(135deg, #d8b450 0%, #b8912f 100%);
+      box-shadow: 0 8px 22px rgba(216, 180, 80, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .hero-gateways {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 760px;
+      margin: 26px auto 0;
+    }
+    .gw-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 8px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .gw-card:hover { transform: translateY(-2px); }
+    .gw-primary {
+      background: linear-gradient(135deg, #723df5 0%, #5222e0 100%);
+      border: 0;
+      color: #ffffff;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      box-shadow: 0 12px 30px rgba(105, 59, 242, 0.34);
+    }
+    .gw-primary .gw-title {
+      font-family: "Do Hyeon", "Black Han Sans", "Pretendard", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .gw-primary .gw-desc {
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+    }
+    .gw-primary .gw-arrow {
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .gw-secondary {
+      background: linear-gradient(135deg, #d8b450 0%, #b8912f 100%);
+      border: 0;
+      color: #16140f;
+      box-shadow: 0 12px 30px rgba(216, 180, 80, 0.24);
+    }
+    .gw-icon { font-size: 26px; line-height: 1; }
+    .gw-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .gw-desc { font-size: 13.5px; line-height: 1.5; opacity: 0.88; }
+    .gw-arrow { margin-top: 6px; font-size: 13px; font-weight: 700; }
+    .hero-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 20px;
+      font-size: 13.5px;
+    }
+    .hero-sublinks a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(216, 180, 80, 0.45);
+      padding-bottom: 2px;
+    }
+    .hero-sublinks a:hover { color: var(--gold-bright); }
+    @media (max-width: 640px) {
+      .hero-gateways {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .gw-card {
+        padding: 16px 12px;
+        gap: 6px;
+        border-radius: 14px;
+      }
+      .gw-icon { font-size: 22px; }
+      .gw-title { font-size: 16px; line-height: 1.25; }
+      .gw-primary .gw-title { font-size: 18px; }
+      .gw-desc { font-size: 11.5px; line-height: 1.42; }
+      .gw-arrow { font-size: 11.5px; margin-top: 4px; }
+    }
+
+    .sy-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(8, 8, 10, 0.88);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .sy-modal.open { display: flex; }
+    .sy-modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #17171c;
+      border: 1px solid rgba(216, 180, 80, 0.45);
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .sy-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sy-kw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .sy-kw-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(216, 180, 80, 0.22);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .sy-kw-item:hover {
+      border-color: var(--gold-bright);
+      background: rgba(216, 180, 80, 0.08);
+    }
+    .sy-kw-en { font-size: 11.5px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.06em; }
+    .sy-kw-ko { font-size: 12.5px; color: var(--muted); }
+    @media (max-width: 520px) {
+      .sy-kw-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-details {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(216, 180, 80, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .about-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .about-details > summary::-webkit-details-marker { display: none; }
+    .about-details > summary::after { content: "▼ 펼치기"; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .about-details[open] > summary::after { content: "▲ 접기"; }
+    .about-details-body {
+      padding: 4px 16px 20px;
+      border-top: 1px solid rgba(216, 180, 80, 0.16);
+    }
+
+    /* ── 메뉴별 단독 화면(뷰) 전환 ─────────────────────────── */
+    .view { display: none; padding-top: 10px; }
+    .view.active { display: block; }
+    .view.hero {
+      padding: 46px 0 34px;
+      border-bottom: none;
+    }
+    .view > .view-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 0 0 2px;
+      padding: 0 4px 0 0;
+      background: transparent;
+      border: 0;
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .view > .view-back:active { opacity: 0.7; }
+
+    .home-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 760px;
+      margin: 18px auto 0;
+    }
+    .home-shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 72px;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .home-shortcut:hover { border-color: var(--gold); background: rgba(216, 180, 80, 0.08); }
+    .home-shortcut:active { transform: scale(0.97); }
+    .hs-ico { font-size: 20px; line-height: 1; }
+    .hs-sub { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.25; }
+
+    /* ── 상단 브랜드+홈/문의 줄 + 3단 컴팩트 메뉴 ───────────── */
+    header .nav {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      height: auto;
+      gap: 4px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-mini {
+      min-height: 28px;
+      font-size: 14px;
+      line-height: 1;
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-mini img { height: 18px; flex-shrink: 0; }
+    .top-quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .top-quick-nav .menu-btn-1 {
+      min-width: 50px;
+      min-height: 28px;
+      padding: 0 10px;
+    }
+
+    .menu-tier { display: grid; gap: 4px; min-width: 0; }
+    .menu-tier-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .menu-tier-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .menu-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      min-height: 32px;
+      padding: 2px 3px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 180, 80, 0.3);
+      background: rgba(28, 33, 44, 0.9);
+      color: #DCD6CA;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .menu-btn-1 {
+      flex-direction: row;
+      min-height: 30px;
+      border-color: var(--line-soft);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+    }
+    .menu-btn-en { min-height: 40px; }
+    .menu-btn-ko { min-height: 32px; }
+
+    .menu-btn .m-en {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .menu-btn .m-ko {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .menu-btn-1 .m-ko { font-size: 12.5px; line-height: 1; }
+    .menu-btn-ko .m-ko { font-size: 12px; line-height: 1.1; }
+
+    .menu-btn.active {
+      color: var(--gold-bright);
+      background: rgba(216, 180, 80, 0.18);
+      border-color: var(--gold);
+    }
+    .menu-btn.active .m-en,
+    .menu-btn.active .m-ko { color: var(--gold-bright); }
+    .menu-btn:active { color: var(--gold-bright); }
+
+    /* ── 사업별 연관 하위 메뉴 (상단 3단 메뉴 전환) ─────────── */
+    header.sy-sub-open .menu-tier { display: none; }
+    .menu-subnav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      min-width: 0;
+    }
+    .menu-subnav[hidden] { display: none; }
+    .menu-subnav.sy-in { animation: sySubIn 0.22s ease both; }
+    @keyframes sySubIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      min-height: 40px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 180, 80, 0.3);
+      background: rgba(28, 33, 44, 0.9);
+      color: #DCD6CA;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .sub-btn:active { color: var(--gold-bright); transform: scale(0.98); }
+    .sub-btn.active { color: var(--gold-bright); background: rgba(216, 180, 80, 0.18); border-color: var(--gold); }
+    .sub-btn.sub-back {
+      color: var(--gold-bright);
+      border-color: var(--gold);
+      background: rgba(216, 180, 80, 0.12);
+      font-weight: 800;
+    }
+    .sy-anchor { scroll-margin-top: calc(var(--sy-hdr-h, 190px) + 12px); }
+    .biz-card.sy-anchor { scroll-margin-top: calc(var(--sy-hdr-h, 190px) + 12px); }
+    @media (max-width: 360px) {
+      .sub-btn { font-size: 11px; padding: 5px 2px; }
+    }
+
+    @media (max-width: 640px) {
+      .home-shortcut { font-size: 12.5px; }
+    }
+
+    /* ── 카고수 전용 홈페이지 분리 안내 카드 ─────────────────── */
+    .cg-portal-card { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, rgba(216,180,80,0.13), rgba(13,16,22,0.94) 62%); padding: 18px 16px; }
+    .cg-portal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cg-portal-badge { font-size: 11px; font-weight: 700; color: #14120C; background: linear-gradient(135deg, #E2BE5B, #BA9333); border-radius: 999px; padding: 3px 10px; }
+    .cg-portal-domain { font-family: "Barlow Condensed", "Pretendard", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--gold-bright); }
+    .cg-portal-title { font-family: "Hahmlet", "Pretendard", serif; font-size: clamp(22px, 5.6vw, 28px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .cg-portal-desc { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin-bottom: 10px; word-break: keep-all; }
+    .cg-portal-desc strong { color: var(--text); }
+    .cg-portal-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .cg-portal-list li { position: relative; padding-left: 14px; font-size: 12.5px; line-height: 1.55; color: var(--text); word-break: keep-all; }
+    .cg-portal-list li::before { content: "•"; position: absolute; left: 2px; color: var(--gold); }
+    .cg-portal-list li strong { color: var(--gold-bright); }
+    .cg-portal-cta { width: 100%; min-height: 50px; font-size: 15.5px; }
+    .cg-portal-url { margin-top: 8px; text-align: center; font-family: "Barlow Condensed", "Pretendard", sans-serif; font-size: 12.5px; letter-spacing: 0.05em; color: var(--dim); }
+    .cg-portal-note { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px dashed rgba(216,180,80,0.38); background: rgba(216,180,80,0.07); font-size: 12px; line-height: 1.55; color: #E5D9B8; word-break: keep-all; }
+    .cg-portal-note a { color: var(--gold-bright); font-weight: 700; }
+    .cg-foot-hours { margin-top: 8px; color: var(--gold-bright); font-size: 12px; font-weight: 600; word-break: keep-all; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="header-top-row">
+        <a href="#top" class="brand-mini" id="headerBrandBtn" title="사업취지·영문 키워드 보기">
+          <img src="sy-logo.png" alt="SY" />
+          <span>에스와이(SY)글로벌</span>
+        </a>
+        <nav class="top-quick-nav" aria-label="홈과 문의">
+          <a class="menu-btn menu-btn-1 active" href="#home" data-goto="home" aria-current="page"><span class="m-ko">홈</span></a>
+          <a class="menu-btn menu-btn-1" href="#contact" data-goto="contact"><span class="m-ko">문의</span></a>
+        </nav>
+      </div>
+      <nav class="menu-tier menu-tier-3" aria-label="1단 · 카고수·문서편집·영상채널">
+        <a class="menu-btn menu-btn-en" href="#cargosu" data-goto="cargosu"><span class="m-en">CARGOSU</span><span class="m-ko">카고수</span></a>
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="DOCS"><span class="m-en">DOCS</span><span class="m-ko">문서편집</span></a>
+        <a class="menu-btn menu-btn-en" href="#channels" data-goto="channels"><span class="m-en">MEDIA</span><span class="m-ko">영상채널</span></a>
+      </nav>
+      <nav class="menu-tier menu-tier-3" aria-label="2단 · 태양광·집진기 필터·도장·방수·외단열">
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="ENERGY"><span class="m-en">ENERGY</span><span class="m-ko">태양광</span></a>
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="DUST FILTER"><span class="m-en">DUST FILTER</span><span class="m-ko">집진기 필터</span></a>
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="EXTERIOR"><span class="m-en">EXTERIOR</span><span class="m-ko">도장·방수·외단열</span></a>
+      </nav>
+      <nav class="menu-tier menu-tier-3" aria-label="3단 · 장애인인력지원·소금·퀀텀">
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="PEOPLE"><span class="m-en">PEOPLE</span><span class="m-ko">장애인인력지원</span></a>
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="SALT"><span class="m-en">SALT</span><span class="m-ko">소금</span></a>
+        <a class="menu-btn menu-btn-en" href="#business" data-goto="business" data-card="QUANTUM"><span class="m-en">QUANTUM</span><span class="m-ko">퀀텀</span></a>
+      </nav>
+      <nav class="menu-subnav" id="sySubNav" aria-label="하위 메뉴" hidden></nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <!-- 홈 화면 (기본 첫 화면) -->
+    <section class="view hero active" id="home" data-view="home">
+      <button type="button" class="hero-brand-btn" id="heroBrandBtn" aria-haspopup="dialog" aria-controls="syBrandModal" title="에스와이(SY)글로벌 사업취지·영문 키워드 보기">
+        <img src="sy-logo.png" alt="SY Global 로고" class="hero-logo" />
+      </button>
+
+      <div class="hero-gateways">
+        <a class="gw-card gw-primary" href="#cargosu" data-goto="cargosu">
+          <span class="gw-icon">🚗</span>
+          <span class="gw-title">카고수 (신차 구매 동행)</span>
+          <span class="gw-desc">독립 신차 구매 전략 파트너 · 전용 홈페이지에서 정가표·비용 계산기·상담 신청</span>
+          <span class="gw-arrow">카고수 전용 홈페이지 →</span>
+        </a>
+        <a class="gw-card gw-secondary" href="#business" data-goto="business">
+          <span class="gw-icon">🏢</span>
+          <span class="gw-title">SY글로벌 사업영역</span>
+          <span class="gw-desc">집진기 필터 · 소금 유통 · 태양광 · 외단열 · 퀀텀센싱 · PPT·영상 · 장애인 인력</span>
+          <span class="gw-arrow">9대 사업 살펴보기 →</span>
+        </a>
+      </div>
+
+      <nav class="home-shortcuts" aria-label="하단 바로가기">
+        <a class="home-shortcut" href="#about" id="heroAboutLink" data-goto="about">
+          <span class="hs-ico" aria-hidden="true">🏅</span>
+          <span class="hs-label">대표이력</span>
+          <span class="hs-sub">회사소개 · 대표 약력</span>
+        </a>
+        <a class="home-shortcut" href="#about" id="heroGalleryLink" data-goto="about" data-focus="gallery">
+          <span class="hs-ico" aria-hidden="true">🖼️</span>
+          <span class="hs-label">사진자료</span>
+          <span class="hs-sub">자격증 · 인증서 10장</span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- Cargosu dedicated site portal (카고수 전용 홈페이지 분리) -->
+    <section class="view" id="cargosu" data-view="cargosu" hidden>
+      <button type="button" class="view-back" data-goto="home">← 홈으로</button>
+      <div class="sec-head">
+        <h2>카고수(CARGOSU) · 신차 구매동행</h2>
+        <p>신차 구매동행 브랜드 <strong>카고수</strong>는 전용 홈페이지에서 정가표·비용 계산기·예약 달력·상담 신청을 모두 안내합니다.</p>
+      </div>
+      <div class="cg-portal-card sy-anchor">
+        <div class="cg-portal-top">
+          <span class="cg-portal-badge">전용 홈페이지</span>
+          <span class="cg-portal-domain">cargosu.sy-global.kr</span>
+        </div>
+        <div class="cg-portal-title">🚗 카고수 (신차 구매동행)</div>
+        <p class="cg-portal-desc">특정 영업소·금융사 제휴 수수료 없는 <strong>정액제 독립 자문·동행</strong> 서비스. 영업사원을 만나기 전에 내 편에서 차종·견적·계약·출고를 함께 봅니다.</p>
+        <ul class="cg-portal-list">
+          <li><strong>1단계</strong> 차종·예산·유지비 맞춤 상담 리포트 (10가지 항목 · 당일~4시간)</li>
+          <li><strong>2단계</strong> 견적 비교·정리 — 수령 견적 3장 숨은 비용·금리 X-Ray (24시간 이내)</li>
+          <li><strong>3단계</strong> 매장 동행 (4~6시간) · <strong>4단계</strong> 출고 확인 동행 (1.5~3시간)</li>
+          <li><strong>4코스 정가</strong> 평일 5 / 15 / 45 / 60만 원 · 주말 7 / 20 / 55 / 75만 원 (VAT 포함 · 전액 일시불)</li>
+          <li>비용 계산기 · 예약 달력 · 계좌이체 / 신용카드·간편결제 선택 · 상담 신청</li>
+        </ul>
+        <a class="btn btn-gold cg-portal-cta" href="https://cargosu.sy-global.kr" target="_blank" rel="noopener">카고수 전용 홈페이지 바로가기 →</a>
+        <div class="cg-portal-url">https://cargosu.sy-global.kr</div>
+      </div>
+      <div class="cg-portal-note">※ 카고수 상담·견적·결제는 전용 홈페이지에서 진행합니다. 그 외 에스와이(SY)글로벌 사업 문의는 <a href="#contact" data-goto="contact">문의 화면</a>을 이용해 주세요.</div>
+    </section>
+
+    <!-- 9 Businesses -->
+    <section class="view" id="business" data-view="business" hidden>
+      <button type="button" class="view-back" data-goto="home">← 홈으로</button>
+      <div class="sec-head sy-anchor" id="bizTop">
+        <h2>9대 핵심 사업</h2>
+        <p>각 항목을 누르면 자세한 안내를 볼 수 있습니다.</p>
+      </div>
+      <div class="biz-grid" id="bizGrid"></div>
+    </section>
+
+    <!-- About CEO (대표이력 화면: 기본 펼침) -->
+    <section class="view" id="about" data-view="about" hidden>
+      <button type="button" class="view-back" data-goto="home">← 홈으로</button>
+      <details class="about-details" id="aboutDetails" open>
+        <summary>🏢 회사소개 · 대표 이력 · 자격인증</summary>
+        <div class="about-details-body">
+          <div class="about-box sy-anchor" id="aboutProfile">
+        <div>
+          <div class="about-name">대표 <span>이상윤</span></div>
+          <p style="color: var(--muted); font-size: 14.5px;">
+            지역과 현장에서 오래 발로 뛰며 쌓은 경험을 바탕으로, 거품 없이 믿고 맡길 수 있는 거래와 따뜻한 동행을 원칙으로 회사를 운영하고 있습니다.
+          </p>
+        </div>
+        <ul class="career-list sy-anchor" id="aboutCareer">
+          <li>전) 부천시의회 의원 (2018~2022) · 재정문화·도시교통·의회운영위원회 간사</li>
+          <li>전) 제21기 민주평화통일자문회의 부천시협의회 기획홍보분과위원장</li>
+          <li>전) (주)태영전력 경영기획이사 (신·재생에너지 전문 기업)</li>
+          <li>현) (주)퀀텀센싱 전무</li>
+          <li>현) (주)한국장애인인력지원(KODPS · 사회적기업) 이사</li>
+          <li>전) 한국기업인증원(KOCI) ISO 국제선임심사원 (9001·14001·45001)</li>
+          <li>연세대학교 행정대학원 지방자치·도시행정과 석사 (98회) · 총동창회 제27대 이사</li>
+          <li>서울과학기술대학교 주택대학원 AMP 건축개발 과정 카도경인 32기 회장 (2026)</li>
+          <li>서울과학기술대학교 주택대학원 AMP 건축개발 과정 카도경인 총동문회 등산위원회 사무국장 (2027)</li>
+          <li>부천대학교 AMP 40기 (2027) 회장</li>
+          <li>유한대학교 AMP 6기 (2002) 수료</li>
+          <li>현) 부천시 중4동 지역사회보장협의체 위원</li>
+          <li>사)한국제이씨특우회 남부천 청년회의소(JC) 특우회 회장 (2025~2026)</li>
+          <li>사단법인 대한생활체육회파크골프협회 경기남부회 회장</li>
+          <li>사)한국청년회의소 남부천JC 회장 (2007)</li>
+          <li>전) KGM 오토매니저 (2024.01.~2025.12.)</li>
+          <li>쌍용자동차 판매장인 선정 (2001.1.~2005.1. 누계판매 445대 · 전국 6위 2005.2.)</li>
+        </ul>
+      </div>
+
+      <div class="cert-gallery sy-anchor" id="certGallery">
+        <div class="cert-subhead">🏆 주요 수상 · 자격 · 인증 현황 (누르면 크게 보입니다)</div>
+        <div class="cert-grid" id="certGrid"></div>
+        <div class="cg-legal" style="margin-top:10px;">
+          ※ 개인정보 보호를 위해 자격증 이미지의 <strong>생년월일은 가림 처리</strong>했습니다.<br />
+          ※ ISO 3종은 기업 시스템 인증이 아닌 대표 개인의 <strong>선임심사원 과정 이수·합격 인증(Certificate of Attainment)</strong>이며, 1급 자격 5종은 각 발급기관의 <strong>등록민간자격</strong>입니다.
+        </div>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Channels -->
+    <section class="view" id="channels" data-view="channels" hidden>
+      <button type="button" class="view-back" data-goto="home">← 홈으로</button>
+      <div class="sec-head">
+        <h2>운영 채널 · 콘텐츠</h2>
+        <p>에스와이(SY)글로벌이 직접 기획·운영하는 공식 유튜브 4개 채널, 블로그, SNS, 온라인 스토어입니다.</p>
+      </div>
+      <div class="channel-grid">
+        <div class="channel-box sy-anchor" id="ch-event">
+          <h3>행사전문채널</h3>
+          <p>국민의례·행사 의전·사회자 진행·포토존·식순지 체크리스트부터 등산·캠핑 매듭 도식까지, 현장에서 바로 쓰는 실무 콘텐츠를 만듭니다.</p>
+          <div class="meta">기획·제작 · 에스와이(SY)글로벌</div>
+          <a class="btn btn-outline" href="https://www.youtube.com/@eventchannelkr">YouTube 바로가기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-dreamgosu">
+          <h3>드림고수</h3>
+          <p>우리 주변의 따뜻한 인연과 통쾌한 반전을 담은 1분 감동 드라마 쇼츠 채널입니다. 스승·선후배·이웃·현장 영웅들의 이야기를 전합니다.</p>
+          <div class="meta">운영 · 에스와이(SY)글로벌</div>
+          <a class="btn btn-outline" href="https://www.youtube.com/@dreamgosu">YouTube 바로가기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-syglobal">
+          <h3>에스와이(SY)글로벌</h3>
+          <p>신차 구매동행·태양광·외단열·집진기 필터·장애인 인력·소금·PPT·영상·AI까지 9대 사업을 소개하는 공식 유튜브 채널입니다.</p>
+          <div class="meta">공식 브랜드 채널</div>
+          <a class="btn btn-outline" href="https://www.youtube.com/@syglobal_kr">YouTube 바로가기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-lifecompare">
+          <h3>LifeCompare</h3>
+          <p>부모·자녀, 반려동물, 직장, 습관 등 누구나 공감하는 선택의 순간을 직관적인 스틱맨 비교 애니메이션으로 전하는 글로벌 쇼츠 채널입니다.</p>
+          <div class="meta">글로벌 비교 쇼츠 채널</div>
+          <a class="btn btn-outline" href="https://www.youtube.com/@LifeCompareShorts">YouTube 바로가기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-blog">
+          <h3>네이버 블로그 · 푸우(SY)</h3>
+          <p>생활·건강 정보와 검증된 상품 리뷰, 실전 가이드를 정리해 전하는 공식 블로그입니다.</p>
+          <div class="meta">blog.naver.com/syglobal1116</div>
+          <a class="btn btn-outline" href="https://blog.naver.com/syglobal1116">블로그 바로가기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-instagram">
+          <h3>인스타그램</h3>
+          <p>행사 의전·쇼츠 콘텐츠와 에스와이(SY)글로벌의 소식을 짧은 릴스·카드로 전할 공식 SNS 채널입니다.</p>
+          <div class="meta">계정 개설 준비 중 · eventchannelkr 등</div>
+          <a class="btn btn-outline" href="prompt:에스와이(SY)글로벌 홈페이지 시안에 인스타그램 계정을 연결해 주세요.">개설·연결 이어서 하기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-daangn">
+          <h3>당근 비즈프로필</h3>
+          <p>부천 지역 고객과 가까이 소통하는 공식 비즈프로필(사업자 인증 완료)입니다. 당근 앱에서 ‘에스와이SY글로벌’을 검색해 보세요.</p>
+          <div class="meta">부천시 오정구 삼정동 · 010-5590-8204</div>
+          <a class="btn btn-outline" href="tel:010-5590-8204">전화 문의하기</a>
+        </div>
+        <div class="channel-box sy-anchor" id="ch-store">
+          <h3>온라인 스토어</h3>
+          <p>네이버 스마트스토어에서 검증된 생활·건강 제품을 합리적인 가격으로 소개합니다.</p>
+          <div class="meta">통신판매업 제 2026-부천오정-0480 호</div>
+          <a class="btn btn-outline" href="prompt:에스와이(SY)글로벌 홈페이지 시안에 스마트스토어 실제 주소를 넣어 주세요.">주소 연결 요청하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="view" id="contact" data-view="contact" hidden>
+      <button type="button" class="view-back" data-goto="home">← 홈으로</button>
+      <div class="sec-head">
+        <h2>문의 · 오시는 길</h2>
+        <p>제휴·시공·컨설팅·구매동행 문의는 <strong>문자 접수</strong> 또는 <strong>이메일</strong>로 남겨 주시면 확인 후 회신드립니다.</p>
+      </div>
+      <div class="inquiry-box sy-anchor" id="contactForm" style="margin-top:0; margin-bottom:18px;">
+        <div class="inquiry-box-title">문의 분야 선택 (누르면 양식이 바뀝니다)</div>
+        <div class="topic-chips sy-anchor" id="topicChips" role="group" aria-label="문의 분야 선택"></div>
+        <div class="inq-fields">
+          <div class="inq-field">
+            <label for="inqName">성함 / 업체명</label>
+            <input id="inqName" type="text" placeholder="예: 홍길동 / (주)OO산업" />
+          </div>
+          <div class="inq-field">
+            <label for="inqContact">회신받을 연락처 (전화/문자)</label>
+            <input id="inqContact" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" />
+          </div>
+          <div class="inq-field">
+            <label for="inqEmailId">회신받을 이메일 (도메인 선택 · 직접입력)</label>
+            <div class="email-picker">
+              <input id="inqEmailId" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="이메일 아이디" />
+              <span class="email-at" aria-hidden="true">@</span>
+              <select id="inqEmailDomainSel" aria-label="이메일 도메인 선택">
+                <option value="">도메인 선택</option>
+                <option value="naver.com">naver.com</option>
+                <option value="gmail.com">gmail.com</option>
+                <option value="hanmail.net">hanmail.net</option>
+                <option value="daum.net">daum.net</option>
+                <option value="kakao.com">kakao.com</option>
+                <option value="nate.com">nate.com</option>
+                <option value="icloud.com">icloud.com</option>
+                <option value="outlook.com">outlook.com</option>
+                <option value="yahoo.com">yahoo.com</option>
+                <option value="__custom__">직접입력</option>
+              </select>
+            </div>
+            <div class="email-custom-wrap" id="inqEmailCustomWrap">
+              <input id="inqEmailDomainCustom" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="도메인 직접입력 (예: company.co.kr)" />
+            </div>
+            <div class="email-preview" id="inqEmailPreview" aria-live="polite"></div>
+          </div>
+          <div class="inq-field">
+            <label for="inqDetail">문의 내용</label>
+            <textarea id="inqDetail" placeholder="문의하실 내용을 편하게 입력해 주세요."></textarea>
+          </div>
+        </div>
+        <div class="attach-box" style="margin-bottom:10px;">
+          <div class="attach-head">
+            <span class="attach-title">사진 · 문서 첨부 (선택)</span>
+            <label class="attach-btn">+ 파일 선택<input type="file" id="inqFileInput" multiple accept="image/*,.pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" /></label>
+          </div>
+          <div class="attach-list" id="inqFileList"></div>
+          <div class="attach-note">현장 사진, 도면, 사업자 서류, 기초 자료 등을 선택하면 아래 문의 문구에 첨부 목록이 자동 표시됩니다. *(전송 시 문자·이메일에 해당 파일을 함께 첨부해 보내 주세요.)*</div>
+        </div>
+        <div class="template-out" id="templateOut"></div>
+        <div class="send-btns">
+          <a class="btn-send btn-sms" id="inqSmsBtn" href="sms:01055908204">문자 보내기</a>
+          <a class="btn-send btn-mail" id="inqMailBtn" href="mailto:lsy1116236@naver.com">이메일 보내기</a>
+        </div>
+        <div class="action-btns">
+          <button type="button" class="btn-copy" id="inqCopyBtn">문의 문구 복사하기</button>
+          <button type="button" class="btn-save" id="inqSaveBtn">파일(.txt)로 저장</button>
+        </div>
+        <div class="template-hint"><strong>[문자 보내기]</strong> 또는 <strong>[이메일 보내기]</strong>를 누르면 받는 사람과 작성하신 문의 글이 채워진 채로 앱이 바로 열립니다. *(PC에서는 <strong>[복사하기]</strong>로 010-5590-8204 · lsy1116236@naver.com에 보내 주세요.)*</div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-row sy-anchor" id="contactHoursRow">
+          <div class="info-label">운영시간 안내</div>
+          <div class="info-val" style="font-size:14px;">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
+        </div>
+        <div class="info-row sy-anchor" id="contactPhoneRow">
+          <div class="info-label">문자 접수 (통화 사양)</div>
+          <div class="info-val" style="user-select: text;">010-5590-8204<br /><span style="font-size:12.5px; color:var(--dim);">번호를 길게 눌러 복사한 뒤 문자로 남겨 주세요.</span></div>
+        </div>
+        <div class="info-row sy-anchor" id="contactEmailRow">
+          <div class="info-label">이메일 문의 / 팩스</div>
+          <div class="info-val" style="user-select: text;">lsy1116236@naver.com<br />FAX 0508-927-2747</div>
+        </div>
+        <div class="info-row sy-anchor" id="contactAddrRow">
+          <div class="info-label">사업장 주소</div>
+          <div class="info-val">경기도 부천시 오정구 신흥로441번길 46, 4층 (삼정동)</div>
+        </div>
+        <div class="info-row sy-anchor" id="contactBizRow">
+          <div class="info-label">사업자 정보</div>
+          <div class="info-val">사업자등록번호 664-50-01040<br />통신판매업 신고 제 2026-부천오정-0480 호</div>
+        </div>
+      </div>
+
+      <div class="note-box sy-anchor" id="contactNote">
+        <strong>1차 무료 시안 안내:</strong> 화면 내용·문구·색감·추가 메뉴가 필요하시면 바로 채팅으로 말씀해 주세요. 정식 도메인(추천: <strong>sy-global.kr</strong>)을 등록하면 이 화면 그대로 외부 공개 홈페이지로 연결할 수 있습니다.
+      </div>
+    </section>
+
+    <!-- SY Global Brand Purpose & English Keyword Modal -->
+    <div class="sy-modal" id="syBrandModal" role="dialog" aria-modal="true" aria-labelledby="syBrandModalTitle">
+      <div class="sy-modal-card">
+        <button type="button" class="sy-modal-close" id="syBrandModalClose">닫기</button>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+          <img src="sy-logo.png" alt="SY Global" style="width:46px; height:auto;" />
+          <div>
+            <div style="font-size:12px; color:var(--gold-bright); font-weight:700; letter-spacing:0.06em;">SY GLOBAL · 사업취지</div>
+            <h3 id="syBrandModalTitle" style="margin:2px 0 0; font-size:20px;">에스와이(SY)글로벌</h3>
+          </div>
+        </div>
+        <p style="font-size:14.5px; line-height:1.65; color:var(--text); margin:10px 0 6px;">
+          <strong>현장에서 검증된 신뢰, 삶의 가치를 잇는 파트너.</strong><br />
+          부천을 기반으로 신차 구매동행, 에너지·외장 시공, 환경 필터·소금·생활 유통, 콘텐츠 기획, 사회적 동행까지 고객과 협력사 모두가 <strong>상호 이익을 도모하는 상생협력</strong>을 원칙으로 운영합니다.
+        </p>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:14px; font-weight:700;">로고 아래 영문 키워드 구분 (누르면 해당 영역으로 이동)</div>
+        <div class="sy-kw-grid">
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="QUANTUM"><span class="sy-kw-en">QUANTUM</span><span class="sy-kw-ko">양자 기반 센싱 · 가스누출 감지</span></a>
+          <a class="sy-kw-item" href="#cargosu" data-goto="cargosu"><span class="sy-kw-en">DRIVE</span><span class="sy-kw-ko">카고수 · 신차 구매동행 자문</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="DOCS"><span class="sy-kw-en">DOCS</span><span class="sy-kw-ko">PPT · 제안서 · 영상 편집</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="ENERGY"><span class="sy-kw-en">ENERGY</span><span class="sy-kw-ko">태양광 자가 · 임대 · 리스 컨설팅</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="DUST FILTER"><span class="sy-kw-en">DUST FILTER</span><span class="sy-kw-ko">집진기 · 공조기 필터 유통</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="EXTERIOR"><span class="sy-kw-en">EXTERIOR</span><span class="sy-kw-ko">도장 · 방수 · 외단열(탄소판넬)</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="SALT"><span class="sy-kw-en">SALT</span><span class="sy-kw-ko">식용 · 비식용(제설·사우나) 소금</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="INDIRECT / MEDIA"><span class="sy-kw-en">LIVING</span><span class="sy-kw-ko">생활용품 큐레이션 · 유통</span></a>
+          <a class="sy-kw-item" href="#business" data-goto="business" data-card="PEOPLE"><span class="sy-kw-en">PEOPLE</span><span class="sy-kw-ko">장애인 인력 지원 · 사회적 동행</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="증서 확대 보기">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-cap" id="lbCap"></div>
+      <button type="button" class="lb-close" id="lbClose">닫기</button>
+    </div>
+
+    <footer>
+      <div>에스와이(SY)글로벌 · 대표 이상윤</div>
+      <div>© 2026 SY Global. All rights reserved.</div>
+      <div class="cg-foot-hours">운영시간: 평일 09:00~18:00 · 주말·공휴일·18시 이후 사전 예약 상담제</div>
+      <div class="domain-pill">공식 도메인 · sy-global.kr (무통장 입금 접수 · 482965)</div>
+    </footer>
+  </main>
+
+  <script>
+    const BUSINESSES = [
+      {
+        key: "QUANTUM",
+        title: "퀀텀센싱 · 방폭 가스감지기",
+        short: "양자센싱 파트너십",
+        detail: "양자센싱 기술을 활용한 방폭 가스감지기 분야의 기술 확립·확장과 파트너십을 통해 상호 이익을 도모합니다."
+      },
+      {
+        key: "DRIVE",
+        title: "신차구매동행(카고수)",
+        short: "견적 비교 · 검수 · 출고 동행 (누르면 이동)",
+        detail: "2005 쌍용자동차 판매 장인(누계판매 445대·전국 6위)의 실전 눈높이로, 처음 사는 차도 바가지 없이 안심하고 출고할 수 있도록 견적 검토부터 현장 검수, 인도까지 동행합니다.",
+        href: "#cargosu"
+      },
+      {
+        key: "DOCS",
+        title: "PPT · 문서 · 영상편집",
+        short: "제안서 · 행사 자료 · 보고서 · 영상편집",
+        detail: "발표용 PPT, 사업 제안서, 행사 안내문, 총회·이취임식 시나리오와 영상편집까지 읽기 쉽고 완성도 있게 제작해 드립니다. 기본 자료·사진자료 제공 가능 여부, 원하는 페이지수(또는 영상 길이), PT 시간, 마감 일시를 알려주시면 빠르게 견적과 진행 방향을 안내해 드립니다."
+      },
+      {
+        key: "ENERGY",
+        title: "태양광 자가발전 · 임대 · 리스",
+        short: "지번 알려주시면 계통·비용·수익률 컨설팅",
+        detail: "태양광 자가발전, 임대사업, 리스사업을 상담합니다. 소유하신 토지·건물·공장의 지번을 알려주시면 계통 연계 가능 여부, 소요비용, 임대 가능 여부, 발전수익률을 꼼꼼히 컨설팅해 드립니다."
+      },
+      {
+        key: "DUST FILTER",
+        title: "집진기 필터 유통",
+        short: "고효율 V-FILTER · 산업용 필터 · 교체공사",
+        detail: "벤처기업 확인·ISO 9001/14001 인증 협력 제조사 직거래를 통해 합리적인 조건으로 컨설팅해 드립니다. 고효율 V-FILTER, 산업용 필터, 환경기자재, 집진기용 부품 납품과 집진기 필터 교체공사까지 분체도장, 알루미늄 주조, 조선소, 레미콘, 제빵, 제철소, 비료, 사료, 소각장 등 분진 발생 사업장의 비산먼지 대기유출을 막아 대기환경과 공기질 개선에 기여합니다.\n\n[집진기용 취급품목] FILTER BAG(필터백) · BAG CAGE(케이지) · VENTURI(벤추리) · DIAPHRAGM VALVE(밸브) · CONNECTOR(컨넥터) · TIMER(타이머) · CARTRIDGE FILTER(카트리지) · MANO METER(차압계) · 기타 집진용품\n[공조기용 취급품목] PRE FILTER(프리필터) · MEDIUM FILTER(미디엄필터) · HEPA FILTER(헤파필터) · ANDREAE FILTER(안드레아필터) · POCKET FILTER(포켓필터) · 활성탄(대기용·수질용) · PALL RING(폴링) · DEMISTER(데미스터: SUS, PP) · 필터교환 및 부품교체 용역"
+      },
+      {
+        key: "EXTERIOR",
+        title: "도장 · 방수 · 외단열(탄소판넬)",
+        short: "지번 · 현장 사진 · 공사 일정 접수 후 맞춤 시공",
+        detail: "도장, 방수, 외단열(탄소판넬) 중 원하시는 항목을 선택해 시공할 곳의 지번, 현장 사진, 희망 공사 시기·일정을 보내 주시면 현장 여건에 맞춰 연계·관리해 드립니다."
+      },
+      {
+        key: "SALT",
+        title: "소금 · 건강 유통",
+        short: "식용 · 비식용(제설용 · 사우나용)",
+        detail: "일상 식생활용 식용 소금은 물론, 제설용·사우나용 등 비식용 소금까지 용도에 맞춰 다양하게 유통합니다."
+      },
+      {
+        key: "INDIRECT / MEDIA",
+        title: "간접판매 · 유튜브 4개 채널",
+        short: "유튜브 4곳 · 블로그 · 인스타 · 당근 · 스토어 (누르면 이동)",
+        detail: "스마트스토어·당근·블로그 등 간접판매와 함께 공식 유튜브 4개 채널(행사전문채널, 드림고수, 에스와이(SY)글로벌, LifeCompare), 인스타그램을 직접 기획·운영합니다.",
+        href: "#channels"
+      },
+      {
+        key: "PEOPLE",
+        title: "장애인 인력 지원",
+        short: "협력업체 · 재택·문화·봉사 맞춤 고용 컨설팅",
+        detail: "기업의 고용인원수, 장애인 고용현황, 사업자등록번호를 알려주시면 필요 조건을 파악해 상황과 능력에 따라 재택근무, 장애인 문화활동 지원, 장애인 봉사활동 지원 등 고용 문제 해결을 위한 다양한 컨설팅을 에스와이(SY)글로벌 협력업체와 함께 제공합니다."
+      }
+    ];
+
+    // ── 사업별 연관 하위 메뉴 (상단 3단 메뉴 전환) ──────────────
+    const SY_SUBNAV_SPEC = {
+      channels: {
+        title: "운영 채널 하위 메뉴",
+        items: [
+          { label: "행사전문채널", target: "ch-event" },
+          { label: "드림고수", target: "ch-dreamgosu" },
+          { label: "SY글로벌 채널", target: "ch-syglobal" },
+          { label: "LifeCompare", target: "ch-lifecompare" },
+          { label: "네이버 블로그", target: "ch-blog" },
+          { label: "인스타그램", target: "ch-instagram" },
+          { label: "당근 비즈프로필", target: "ch-daangn" },
+          { label: "온라인 스토어", target: "ch-store" }
+        ]
+      },
+      contact: {
+        title: "문의 하위 메뉴",
+        items: [
+          { label: "문의 양식", target: "contactForm" },
+          { label: "문의 분야 선택", target: "topicChips" },
+          { label: "문자 접수", target: "contactPhoneRow" },
+          { label: "이메일·팩스", target: "contactEmailRow" },
+          { label: "사업장 주소", target: "contactAddrRow" },
+          { label: "사업자 정보", target: "contactBizRow" },
+          { label: "무료 시안 안내", target: "contactNote" }
+        ]
+      },
+      about: {
+        title: "대표 이력 하위 메뉴",
+        items: [
+          { label: "대표 소개", target: "aboutProfile" },
+          { label: "주요 경력", target: "aboutCareer" },
+          { label: "자격증 갤러리", target: "certGallery" },
+          { label: "문의 접수", goView: "contact", target: "contactForm" },
+          { label: "운영 채널", goView: "channels" },
+          { label: "9대 사업 전체", goView: "business" }
+        ]
+      }
+    };
+    const SY_BIZ_SUBNAV_DEFS = {
+      "DOCS": { title: "문서편집 하위 메뉴", guide: "PPT·문서 안내", topic: 6, topicLabel: "PPT·영상 문의" },
+      "ENERGY": { title: "태양광 하위 메뉴", guide: "태양광 안내", topic: 1, topicLabel: "태양광 문의" },
+      "DUST FILTER": { title: "집진기 필터 하위 메뉴", guide: "필터 사업 안내", topic: 3, topicLabel: "필터 문의" },
+      "EXTERIOR": { title: "도장·방수·외단열 하위 메뉴", guide: "시공 사업 안내", topic: 2, topicLabel: "시공 문의" },
+      "PEOPLE": { title: "장애인인력지원 하위 메뉴", guide: "장애인 인력 안내", topic: 4, topicLabel: "고용 상담 문의" },
+      "SALT": { title: "소금 하위 메뉴", guide: "소금 유통 안내", topic: 5, topicLabel: "소금 문의" },
+      "QUANTUM": { title: "퀀텀 하위 메뉴", guide: "퀀텀 사업 안내", topic: 8, topicLabel: "제휴·상담 문의" }
+    };
+
+    function syBizSubSpec(key) {
+      const d = SY_BIZ_SUBNAV_DEFS[key];
+      if (!d) return null;
+      return {
+        title: d.title,
+        items: [
+          { label: d.guide, targetEl: function () { return document.querySelector('.biz-card[data-key="' + key + '"]'); }, prep: "openBiz" },
+          { label: d.topicLabel, contactTopic: d.topic },
+          { label: "9대 사업 전체", target: "bizTop" },
+          { label: "회사 연락처", goView: "contact", target: "contactPhoneRow" },
+          { label: "SY글로벌 유튜브", goView: "channels", target: "ch-syglobal" },
+          { label: "대표 이력", goView: "about", target: "aboutCareer" },
+          { label: "자격증 갤러리", goView: "about", target: "certGallery" }
+        ]
+      };
+    }
+
+    const sySubNavEl = document.getElementById("sySubNav");
+    const syHeaderEl = document.querySelector("header");
+    const syTierNavs = Array.from(document.querySelectorAll("header .menu-tier"));
+    let sySubNavKey = "";
+    let sySubBtnEls = [];
+    let sySubPinnedBtn = null;
+    let sySubRaf = null;
+
+    function syMenuKeyOf(viewId) {
+      if (viewId === "cargosu" || viewId === "channels" || viewId === "contact" || viewId === "about") return viewId;
+      if (viewId === "business") return syActiveBizKey && SY_BIZ_SUBNAV_DEFS[syActiveBizKey] ? syActiveBizKey : "";
+      return "";
+    }
+    function sySubSpecOf(key) {
+      if (key && SY_SUBNAV_SPEC[key]) return SY_SUBNAV_SPEC[key];
+      if (key && SY_BIZ_SUBNAV_DEFS[key]) return syBizSubSpec(key);
+      return null;
+    }
+    function syHeaderH() {
+      return syHeaderEl ? syHeaderEl.getBoundingClientRect().height : 0;
+    }
+    function sySyncHeaderVar() {
+      document.documentElement.style.setProperty("--sy-hdr-h", Math.round(syHeaderH()) + "px");
+    }
+    function syResolveTarget(item) {
+      if (!item) return null;
+      if (item.targetEl) {
+        try { return item.targetEl(); } catch (e) { return null; }
+      }
+      return item.target ? document.getElementById(item.target) : null;
+    }
+    function syAnimateSubNav() {
+      if (!sySubNavEl) return;
+      sySubNavEl.classList.remove("sy-in");
+      void sySubNavEl.offsetWidth;
+      sySubNavEl.classList.add("sy-in");
+    }
+    function syHighlightSubBtn(btn) {
+      sySubBtnEls.forEach(function (b) {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        if (on) b.setAttribute("aria-current", "location");
+        else b.removeAttribute("aria-current");
+      });
+    }
+    function syUpdateActiveSubBtn() {
+      if (!sySubBtnEls.length) return;
+      const off = syHeaderH() + 18;
+      let best = null;
+      let bestTop = -Infinity;
+      sySubBtnEls.forEach(function (b) {
+        const el = syResolveTarget(b._syItem);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        if (r.top <= off + 24 && r.top > bestTop) {
+          bestTop = r.top;
+          best = b;
+        }
+      });
+      if (sySubPinnedBtn && sySubBtnEls.indexOf(sySubPinnedBtn) !== -1) {
+        const pel = syResolveTarget(sySubPinnedBtn._syItem);
+        const pr = pel ? pel.getBoundingClientRect() : null;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+        const pinVisible = pr && pr.width > 0 && pr.height > 0 && pr.top >= syHeaderH() - 1 && pr.top < window.innerHeight - 4;
+        if (pinVisible && (atBottom || pr.top <= syHeaderH() + 40)) best = sySubPinnedBtn;
+      }
+      syHighlightSubBtn(best);
+    }
+    function syPrepTarget(item, el) {
+      if (!el || !item.prep) return;
+      if (item.prep === "sample1") {
+        const tab = document.querySelector('.sample-tab[data-sp="sp1"]');
+        if (tab) tab.click();
+      } else if (item.prep === "openDetails") {
+        if (el.tagName === "DETAILS") el.open = true;
+      } else if (item.prep === "openBiz") {
+        if (syActiveBizKey) expandBusinessCard(syActiveBizKey);
+      }
+    }
+    function syScrollEl(el, smooth) {
+      if (!el) return;
+      sySyncHeaderVar();
+      const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - syHeaderH() - 12);
+      if (smooth) {
+        try { window.scrollTo({ top: y, behavior: "smooth" }); return; }
+        catch (e) {}
+      }
+      try { window.scrollTo({ top: y, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, y); }
+    }
+    function syHandleSubClick(item, btn) {
+      if (item.contactTopic != null) {
+        showView("contact", {});
+        window.setTimeout(function () {
+          const chips = document.querySelectorAll(".topic-chip");
+          if (chips[item.contactTopic]) selectTopic(INQUIRY_TOPICS[item.contactTopic], chips[item.contactTopic]);
+          syScrollEl(document.getElementById("contactForm"), true);
+          window.setTimeout(syUpdateActiveSubBtn, 420);
+        }, 30);
+        return;
+      }
+      if (item.goView) {
+        showView(item.goView, {});
+        if (!item.target) {
+          window.setTimeout(syUpdateActiveSubBtn, 60);
+          return;
+        }
+        window.setTimeout(function () {
+          const el = syResolveTarget(item);
+          syPrepTarget(item, el);
+          syScrollEl(el, true);
+          window.setTimeout(syUpdateActiveSubBtn, 420);
+        }, 30);
+        return;
+      }
+      const el = syResolveTarget(item);
+      if (!el) return;
+      syPrepTarget(item, el);
+      sySubPinnedBtn = btn;
+      syHighlightSubBtn(btn);
+      syScrollEl(el, true);
+    }
+    function syRenderSubNav(viewId) {
+      if (!sySubNavEl) return;
+      const key = syMenuKeyOf(viewId);
+      const spec = sySubSpecOf(key);
+      if (!spec) {
+        sySubNavKey = "";
+        sySubBtnEls = [];
+        sySubPinnedBtn = null;
+        sySubNavEl.hidden = true;
+        sySubNavEl.innerHTML = "";
+        if (syHeaderEl) syHeaderEl.classList.remove("sy-sub-open");
+        syTierNavs.forEach(function (n) { n.hidden = false; });
+        sySyncHeaderVar();
+        return;
+      }
+      const changed = sySubNavKey !== key;
+      sySubNavKey = key;
+      sySubPinnedBtn = null;
+      sySubNavEl.innerHTML = "";
+      sySubNavEl.setAttribute("aria-label", spec.title);
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "sub-btn sub-back";
+      back.textContent = "← 전체 메뉴";
+      back.setAttribute("aria-label", "전체 메뉴로 돌아가기");
+      back.addEventListener("click", function () { showView("home", {}); });
+      sySubNavEl.appendChild(back);
+      sySubBtnEls = [];
+      spec.items.forEach(function (item) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sub-btn";
+        btn.textContent = item.label;
+        btn.setAttribute("aria-label", item.label + " 섹션으로 이동");
+        btn._syItem = item;
+        btn.addEventListener("click", function () { syHandleSubClick(item, btn); });
+        sySubNavEl.appendChild(btn);
+        sySubBtnEls.push(btn);
+      });
+      sySubNavEl.hidden = false;
+      if (syHeaderEl) syHeaderEl.classList.add("sy-sub-open");
+      syTierNavs.forEach(function (n) { n.hidden = true; });
+      sySyncHeaderVar();
+      if (changed) syAnimateSubNav();
+      syHighlightSubBtn(null);
+    }
+
+    window.addEventListener("scroll", function () {
+      if (sySubRaf) return;
+      sySubRaf = requestAnimationFrame(function () {
+        sySubRaf = null;
+        syUpdateActiveSubBtn();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      sySyncHeaderVar();
+      syUpdateActiveSubBtn();
+    });
+
+    // ── 메뉴별 단독 화면(뷰) 전환 ──────────────────────────────
+    const SY_VIEW_IDS = ["home", "cargosu", "business", "about", "channels", "contact"];
+    const SY_VIEW_KEY = "syglobal_current_view";
+    const SY_CARD_KEY = "syglobal_current_card";
+    const syViewEls = Array.from(document.querySelectorAll("[data-view]"));
+    const syMainTabs = Array.from(document.querySelectorAll("header .menu-btn[data-goto]:not([data-card])"));
+    const syBizTabs = Array.from(document.querySelectorAll("header .menu-btn[data-card]"));
+    let syActiveBizKey = "";
+
+    function showView(viewId, opts) {
+      opts = opts || {};
+      if (SY_VIEW_IDS.indexOf(viewId) === -1) viewId = "home";
+      if (viewId === "business") {
+        if (opts.cardKey) {
+          syActiveBizKey = opts.cardKey;
+          try { sessionStorage.setItem(SY_CARD_KEY, opts.cardKey); } catch (e) {}
+        } else if (!opts.keepCard) {
+          syActiveBizKey = "";
+          try { sessionStorage.removeItem(SY_CARD_KEY); } catch (e) {}
+          expandBusinessCard("");
+        }
+      }
+      syViewEls.forEach((el) => {
+        const on = el.getAttribute("data-view") === viewId;
+        el.classList.toggle("active", on);
+        if (on) el.removeAttribute("hidden");
+        else el.setAttribute("hidden", "");
+      });
+      syMainTabs.forEach((tab) => {
+        const on = tab.getAttribute("data-goto") === viewId;
+        tab.classList.toggle("active", on);
+        if (on) tab.setAttribute("aria-current", "page");
+        else tab.removeAttribute("aria-current");
+      });
+      syBizTabs.forEach((tab) => {
+        const on = viewId === "business" && tab.getAttribute("data-card") === syActiveBizKey;
+        tab.classList.toggle("active", on);
+        if (on) tab.setAttribute("aria-current", "page");
+        else tab.removeAttribute("aria-current");
+      });
+      if (viewId === "about") {
+        const ad = document.getElementById("aboutDetails");
+        if (ad) ad.open = true;
+      }
+      try { sessionStorage.setItem(SY_VIEW_KEY, viewId); } catch (e) {}
+      if (!opts.keepScroll) {
+        try { window.scrollTo({ top: 0, behavior: "instant" }); }
+        catch (e) { window.scrollTo(0, 0); }
+      }
+      syRenderSubNav(viewId);
+    }
+
+    function expandBusinessCard(key) {
+      const cards = Array.from(document.querySelectorAll(".biz-card"));
+      let target = null;
+      cards.forEach((b) => {
+        const on = b.dataset.key === key;
+        b.classList.toggle("open", on);
+        b.setAttribute("aria-expanded", String(on));
+        const plus = b.querySelector(".biz-plus");
+        if (plus) plus.textContent = on ? "−" : (b.dataset.href ? "→" : "+");
+        if (on) target = b;
+      });
+      return target;
+    }
+
+    function scrollBelowHeader(el) {
+      if (!el) return;
+      const hdr = document.querySelector("header");
+      const off = (hdr ? hdr.getBoundingClientRect().height : 0) + 8;
+      const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - off);
+      try { window.scrollTo({ top: y, behavior: "instant" }); }
+      catch (err) { window.scrollTo(0, y); }
+    }
+
+    document.addEventListener("click", (e) => {
+      const gotoEl = e.target && e.target.closest ? e.target.closest("[data-goto]") : null;
+      if (!gotoEl) return;
+      e.preventDefault();
+      if (gotoEl.closest("#syBrandModal")) {
+        const modalEl = document.getElementById("syBrandModal");
+        if (modalEl) modalEl.classList.remove("open");
+      }
+      const goto = gotoEl.getAttribute("data-goto");
+      const cardKey = gotoEl.getAttribute("data-card");
+      const focus = gotoEl.getAttribute("data-focus");
+      showView(goto, { cardKey: cardKey });
+      if (cardKey) {
+        const card = expandBusinessCard(cardKey);
+        if (card) {
+          window.setTimeout(() => scrollBelowHeader(card), 0);
+        }
+      } else if (focus === "gallery") {
+        window.setTimeout(() => {
+          const g = document.getElementById("certGallery");
+          if (!g) return;
+          scrollBelowHeader(g);
+          g.classList.remove("flash");
+          void g.offsetWidth;
+          g.classList.add("flash");
+          window.setTimeout(() => g.classList.remove("flash"), 1500);
+        }, 0);
+      }
+    });
+
+    let savedSyView = "home";
+    let savedSyCard = "";
+    try {
+      savedSyView = sessionStorage.getItem(SY_VIEW_KEY) || "home";
+      savedSyCard = sessionStorage.getItem(SY_CARD_KEY) || "";
+    } catch (e) {}
+    showView(savedSyView, { keepScroll: true, cardKey: savedSyCard || null, keepCard: savedSyView === "business" });
+
+    const grid = document.getElementById("bizGrid");
+    BUSINESSES.forEach((b) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "biz-card sy-anchor";
+      btn.dataset.key = b.key;
+      btn.dataset.href = b.href || "";
+      btn.setAttribute("aria-expanded", "false");
+      btn.innerHTML =
+        '<div class="biz-key"><span>' + b.key + '</span><span class="biz-plus">' + (b.href ? '→' : '+') + '</span></div>' +
+        '<div class="biz-title">' + b.title + '</div>' +
+        '<div class="biz-short">' + b.short + '</div>' +
+        '<div class="biz-detail">' + b.detail + '</div>';
+      btn.addEventListener("click", () => {
+        if (b.href) {
+          showView(String(b.href).replace("#", ""));
+          return;
+        }
+        const isOpen = btn.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.querySelector(".biz-plus").textContent = isOpen ? "−" : "+";
+      });
+      grid.appendChild(btn);
+    });
+    // 카드가 만들어진 뒤에 저장된 카드 펼침 상태를 복원한다.
+    if (savedSyView === "business" && savedSyCard) expandBusinessCard(savedSyCard);
+    syUpdateActiveSubBtn();
+    const INQUIRY_TOPICS = [
+      { label: "신차구매동행(카고수)", hint: "희망 차종 / 예산 / 지역 / 출고 희망 시기" },
+      { label: "태양광 자가·임대·리스", hint: "소유 토지·건물·공장 지번 / 희망 방식(자가발전·임대·리스)" },
+      { label: "도장·방수·외단열", hint: "시공 위치 지번 / 현장 사진 / 희망 항목 선택(도장·방수·외단열 탄소판넬) / 희망 공사 시기·일정" },
+      { label: "집진기 필터 유통", hint: "요청 구분(필터 납품 / 집진기 필터 교체공사) / 적용 분야(분체도장·알루미늄주조·조선소·레미콘·제빵·제철소·비료·사료·소각장 등) / 설비 / 수량 / 규격" },
+      { label: "장애인 인력 지원", hint: "업체명 / 사업자등록번호 / 전체 고용인원수 / 장애인 고용현황 / 희망 방식(재택근무·문화활동지원·봉사활동지원 등)" },
+      { label: "소금·건강 유통", hint: "용도(식용·비식용 제설용·사우나용 등) / 수량(개인·도매)" },
+      { label: "PPT·문서·영상편집", hint: "작업 종류(PPT·문서·영상편집) / 기본 자료 제공 가능 여부 / 사진자료 제공 여부 / 희망 페이지수·분량 / PT 시간 / 마감 일시" },
+      { label: "영상·AI 자동화", hint: "채널·업무 종류 / 요청 내용" },
+      { label: "기타 제휴·상담", hint: "제안·문의 내용" }
+    ];
+
+    const chipsWrap = document.getElementById("topicChips");
+    const tplOut = document.getElementById("templateOut");
+    const inqNameEl = document.getElementById("inqName");
+    const inqContactEl = document.getElementById("inqContact");
+    const inqDetailEl = document.getElementById("inqDetail");
+    let currentTopic = INQUIRY_TOPICS[0];
+
+    function copyTextWithFeedback(text, btn, defaultLabel, outEl) {
+      let ok = false;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+
+      if (!ok && outEl && window.getSelection) {
+        const range = document.createRange();
+        range.selectNodeContents(outEl);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      btn.classList.add("done");
+      btn.textContent = ok ? "복사됐어요!" : "전체 선택됨 · 복사 터치";
+      setTimeout(() => {
+        btn.classList.remove("done");
+        btn.textContent = defaultLabel;
+      }, 2200);
+    }
+    function downloadTxtFile(filename, text) {
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    const inqFiles = [];
+    function fmtSize(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+    function formatAttachLine(files) {
+      if (!files.length) return "";
+      return "\n• 첨부 예정 파일(" + files.length + "개): " + files.map((f) => f.name + " (" + fmtSize(f.size) + ")").join(", ") + " — 문자·이메일 발송 시 함께 첨부";
+    }
+    function renderAttachList(files, listEl, onChange) {
+      listEl.innerHTML = "";
+      files.forEach((f, idx) => {
+        const row = document.createElement("div");
+        row.className = "attach-item";
+        if (f.thumb) {
+          const img = document.createElement("img");
+          img.className = "attach-thumb";
+          img.src = f.thumb;
+          img.alt = f.name;
+          row.appendChild(img);
+        }
+        const meta = document.createElement("div");
+        meta.className = "attach-meta";
+        const nm = document.createElement("div");
+        nm.className = "attach-name";
+        nm.textContent = f.name;
+        const sz = document.createElement("div");
+        sz.className = "attach-size";
+        sz.textContent = fmtSize(f.size);
+        meta.appendChild(nm);
+        meta.appendChild(sz);
+        row.appendChild(meta);
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "attach-del";
+        del.setAttribute("aria-label", "첨부 삭제");
+        del.textContent = "×";
+        del.addEventListener("click", () => {
+          files.splice(idx, 1);
+          renderAttachList(files, listEl, onChange);
+          onChange();
+        });
+        row.appendChild(del);
+        listEl.appendChild(row);
+      });
+    }
+    function bindFilePicker(inputEl, files, listEl, onChange) {
+      inputEl.addEventListener("change", () => {
+        const picked = Array.from(inputEl.files || []);
+        picked.forEach((file) => {
+          const entry = { name: file.name, size: file.size, type: file.type || "", thumb: "" };
+          files.push(entry);
+          if (file.type && file.type.startsWith("image/") && file.size <= 15 * 1024 * 1024) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              entry.thumb = reader.result;
+              renderAttachList(files, listEl, onChange);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+        inputEl.value = "";
+        renderAttachList(files, listEl, onChange);
+        onChange();
+      });
+    }
+
+    function bindEmailPicker(prefix, onChange) {
+      const idEl = document.getElementById(prefix + "Id");
+      const selEl = document.getElementById(prefix + "DomainSel");
+      const customWrap = document.getElementById(prefix + "CustomWrap");
+      const customEl = document.getElementById(prefix + "DomainCustom");
+      const previewEl = document.getElementById(prefix + "Preview");
+      const knownDomains = Array.from(selEl.options)
+        .map((o) => o.value)
+        .filter((v) => v && v !== "__custom__");
+
+      function syncDomainVisibility() {
+        const isCustom = selEl.value === "__custom__";
+        customWrap.classList.toggle("show", isCustom);
+      }
+
+      function getEmail() {
+        const local = (idEl.value || "").trim();
+        let domain = "";
+        if (selEl.value === "__custom__") {
+          domain = (customEl.value || "").trim().replace(/^@+/, "");
+        } else {
+          domain = (selEl.value || "").trim();
+        }
+        if (!local && !domain) return "";
+        if (!local) return "";
+        if (!domain) return local + "@";
+        return local + "@" + domain;
+      }
+
+      function updatePreviewAndNotify() {
+        const val = getEmail();
+        if (previewEl) {
+          if (!val) {
+            previewEl.textContent = "";
+          } else if (val.endsWith("@")) {
+            previewEl.textContent = "도메인을 선택하거나 직접입력해 주세요.";
+          } else {
+            previewEl.textContent = "입력된 이메일: " + val;
+          }
+        }
+        onChange();
+      }
+
+      idEl.addEventListener("input", () => {
+        const raw = idEl.value;
+        const atIdx = raw.indexOf("@");
+        if (atIdx !== -1) {
+          const localPart = raw.slice(0, atIdx).trim();
+          const domainPart = raw.slice(atIdx + 1).trim().toLowerCase();
+          idEl.value = localPart;
+          if (domainPart) {
+            if (knownDomains.includes(domainPart)) {
+              selEl.value = domainPart;
+              customEl.value = "";
+            } else {
+              selEl.value = "__custom__";
+              customEl.value = domainPart;
+            }
+            syncDomainVisibility();
+          }
+        }
+        updatePreviewAndNotify();
+      });
+
+      selEl.addEventListener("change", () => {
+        syncDomainVisibility();
+        if (selEl.value === "__custom__") {
+          customEl.focus();
+        }
+        updatePreviewAndNotify();
+      });
+
+      customEl.addEventListener("input", () => {
+        const cleaned = customEl.value.replace(/^@+/, "");
+        if (cleaned !== customEl.value) customEl.value = cleaned;
+        updatePreviewAndNotify();
+      });
+
+      syncDomainVisibility();
+      return { getEmail };
+    }
+
+    const inqEmailPicker = bindEmailPicker("inqEmail", renderInquiry);
+
+    function renderInquiry() {
+      const nameVal = (inqNameEl.value || "").trim();
+      const contactVal = (inqContactEl.value || "").trim();
+      const emailVal = typeof inqEmailPicker !== "undefined" ? inqEmailPicker.getEmail() : "";
+      const detailVal = (inqDetailEl.value || "").trim();
+      const cleanEmail = emailVal && !emailVal.endsWith("@") ? emailVal : "";
+      const inqText =
+        "[SY글로벌 문의 - " + currentTopic.label + "]\n" +
+        "• 성함(업체명): " + (nameVal || "(입력 전)") + "\n" +
+        "• 회신 연락처(문자): " + (contactVal || "(입력 전)") + "\n" +
+        "• 회신 이메일: " + (cleanEmail || "(입력 전)") + "\n" +
+        "• 문의 내용(" + currentTopic.hint + "): " + (detailVal || "") +
+        formatAttachLine(inqFiles);
+      tplOut.textContent = inqText;
+      const inqSmsBtn = document.getElementById("inqSmsBtn");
+      const inqMailBtn = document.getElementById("inqMailBtn");
+      const inqSubject = "[SY글로벌 문의] " + currentTopic.label + (nameVal ? " - " + nameVal : "");
+      if (inqSmsBtn) inqSmsBtn.href = "sms:01055908204?body=" + encodeURIComponent(inqText);
+      if (inqMailBtn) inqMailBtn.href = "mailto:lsy1116236@naver.com?subject=" + encodeURIComponent(inqSubject) + "&body=" + encodeURIComponent(inqText);
+    }
+
+    function selectTopic(topic, el) {
+      currentTopic = topic;
+      document.querySelectorAll(".topic-chip").forEach((c) => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      inqDetailEl.placeholder = topic.hint;
+      renderInquiry();
+    }
+    INQUIRY_TOPICS.forEach((t, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "topic-chip" + (idx === 0 ? " active" : "");
+      chip.textContent = t.label;
+      chip.addEventListener("click", () => selectTopic(t, chip));
+      chipsWrap.appendChild(chip);
+    });
+    [inqNameEl, inqContactEl, inqDetailEl].forEach((el) => el.addEventListener("input", renderInquiry));
+    bindFilePicker(document.getElementById("inqFileInput"), inqFiles, document.getElementById("inqFileList"), renderInquiry);
+    selectTopic(INQUIRY_TOPICS[0], chipsWrap.firstChild);
+
+    document.getElementById("inqCopyBtn").addEventListener("click", function () {
+      copyTextWithFeedback(tplOut.textContent, this, "문의 문구 복사하기", tplOut);
+    });
+    document.getElementById("inqSaveBtn").addEventListener("click", function () {
+      const d = new Date();
+      const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+      downloadTxtFile("SY글로벌_문의_" + stamp + ".txt", tplOut.textContent);
+    });
+    // 자격·인증·수상 갤러리 + 라이트박스
+    const CERTS = [
+      { img: "cert-sales-meister.jpg", badge: "수상 · 증서", name: "쌍용자동차 판매장인 (Sales Meister)", meta: "제 05-006 호 · 누계 445대 · 2005.02.28", featured: true },
+      { img: "cert-yonsei-director.jpg", badge: "위촉장", name: "연세대 행정대학원 총동창회 제27대 이사", meta: "석사98회 · 연세행정 제2025-66호 · 2025.09.03", featured: true },
+      { img: "cert-iso-9001.jpg", badge: "ISO 선임심사원 과정", name: "ISO 9001:2015 (품질경영시스템)", meta: "koci-Q-127-2025 · KOCI/IQCS · 2025.04.24" },
+      { img: "cert-iso-14001.jpg", badge: "ISO 선임심사원 과정", name: "ISO 14001:2015 (환경경영시스템)", meta: "koci-E-127-2025 · KOCI/IQCS · 2025.04.24" },
+      { img: "cert-iso-45001.jpg", badge: "ISO 선임심사원 과정", name: "ISO 45001:2018 (안전보건경영)", meta: "koci-O-127-2025 · KOCI/IQCS · 2025.04.24" },
+      { img: "cert-pt-expert.jpg", badge: "등록민간자격 1급", name: "프레젠테이션전문가 1급", meta: "2015-001213 · 한국사이버진흥원 · 고용노동부" },
+      { img: "cert-pt-speech.jpg", badge: "등록민간자격 1급", name: "프레젠테이션스피치 1급", meta: "2017-005019 · 한국직업능력진흥원 · 2024.10.14" },
+      { img: "cert-bigdata.jpg", badge: "등록민간자격 1급", name: "빅데이터전문가 1급", meta: "2021-001058 · 한국직업능력진흥원 · 2024.10.14" },
+      { img: "cert-realestate.jpg", badge: "등록민간자격 1급", name: "부동산권리분석사 1급", meta: "2023-004291 · 한국직업평가진흥협회 · 2024.10.29" },
+      { img: "cert-organize.jpg", badge: "등록민간자격 1급", name: "정리수납전문가 1급", meta: "2021-000541 · 한국직업능력진흥원 · 2024.10.14" }
+    ];
+    const certGrid = document.getElementById("certGrid");
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+    const lbClose = document.getElementById("lbClose");
+    CERTS.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cert-card" + (c.featured ? " featured" : "");
+      btn.innerHTML =
+        '<img class="cert-thumb" src="' + c.img + '" alt="' + c.name + '" loading="lazy" />' +
+        '<div class="cert-body">' +
+          '<div class="cert-badge">' + c.badge + '</div>' +
+          '<div class="cert-name">' + c.name + '</div>' +
+          '<div class="cert-meta">' + c.meta + '</div>' +
+        '</div>';
+      btn.addEventListener("click", () => {
+        lbImg.src = c.img;
+        lbImg.alt = c.name;
+        lbCap.innerHTML = "<strong>" + c.name + "</strong><small>" + c.badge + " · " + c.meta + "</small>";
+        lb.classList.add("open");
+      });
+      certGrid.appendChild(btn);
+    });
+    lbClose.addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+
+    // 카고수 1~4단계 서비스 샘플 탭 전환
+    document.querySelectorAll(".sample-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.getAttribute("data-sp");
+        document.querySelectorAll(".sample-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".sample-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add("active");
+      });
+    });
+    // SY Global 사업취지·영문 키워드 모달 & 회사소개 펼침 연동
+    const syModal = document.getElementById("syBrandModal");
+    const syModalClose = document.getElementById("syBrandModalClose");
+    const openSyModal = (e) => {
+      if (e) e.preventDefault();
+      if (syModal) syModal.classList.add("open");
+    };
+    const closeSyModal = () => { if (syModal) syModal.classList.remove("open"); };
+    const heroBrandBtn = document.getElementById("heroBrandBtn");
+    const headerBrandBtn = document.getElementById("headerBrandBtn");
+    if (heroBrandBtn) heroBrandBtn.addEventListener("click", openSyModal);
+    if (headerBrandBtn) headerBrandBtn.addEventListener("click", openSyModal);
+    if (syModalClose) syModalClose.addEventListener("click", closeSyModal);
+    if (syModal) {
+      syModal.addEventListener("click", (e) => { if (e.target === syModal) closeSyModal(); });
+    }
+    const aboutDetails = document.getElementById("aboutDetails");
+    ["heroAboutLink", "heroGalleryLink", "navAboutLink"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && aboutDetails) {
+        el.addEventListener("click", () => { aboutDetails.open = true; });
+      }
+    });
+  </script>
+</body>
+</html>

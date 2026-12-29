@@ -240,7 +240,7 @@
       gap: 14px;
     }
     @media (min-width: 720px) {
-      .about-box { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px; }
+      .about-box { grid-template-columns: 1.2fr 1fr; align-items: start; padding: 28px; }
     }
     .about-name {
       font-family: "Hahmlet", "Pretendard", serif;
@@ -249,14 +249,37 @@
       margin-bottom: 8px;
     }
     .about-name span { color: var(--gold-bright); }
-    .career-list { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
-    .career-list li { padding-left: 14px; position: relative; }
+    /* 대표 이력 — 5대 분류 그룹 */
+    .career-groups { display: grid; gap: 16px; margin: 0; font-size: 14px; color: var(--muted); }
+    .career-group { display: grid; gap: 8px; }
+    .career-cat-title {
+      margin: 0;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--gold-bright);
+      word-break: keep-all;
+    }
+    .career-list { list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; font-size: 14px; color: var(--muted); }
+    .career-list li { padding-left: 14px; position: relative; line-height: 1.55; word-break: keep-all; }
     .career-list li::before {
       content: "·";
       color: var(--gold);
       font-weight: 700;
       position: absolute;
       left: 0;
+    }
+    .career-sub { display: inline-block; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+    @media (max-width: 480px) {
+      .career-groups { gap: 15px; }
+      .career-group { gap: 7px; }
+      .career-cat-title { font-size: 13px; padding-bottom: 4px; }
+      .career-list { gap: 6px; font-size: 13.5px; }
+      .career-list li { line-height: 1.55; }
+      .career-sub { font-size: 12.5px; line-height: 1.45; }
     }
 
     /* Contact Table */
@@ -2768,25 +2791,54 @@
             지역과 현장에서 오래 발로 뛰며 쌓은 경험을 바탕으로, 거품 없이 믿고 맡길 수 있는 거래와 따뜻한 동행을 원칙으로 회사를 운영하고 있습니다.
           </p>
         </div>
-        <ul class="career-list sy-anchor" id="aboutCareer">
-          <li>전) 부천시의회 의원 (2018~2022) · 재정문화·도시교통·의회운영위원회 간사</li>
-          <li>전) 제21기 민주평화통일자문회의 부천시협의회 기획홍보분과위원장</li>
-          <li>전) (주)태영전력 경영기획이사 (신·재생에너지 전문 기업)</li>
-          <li>전) (주)퀀텀센싱 전무</li>
-          <li>현) (주)한국장애인인력지원(KODPS · 사회적기업) 이사</li>
-          <li>전) 한국기업인증원(KOCI) ISO 국제선임심사원 (9001·14001·45001)</li>
-          <li>연세대학교 행정대학원 지방자치·도시행정과 석사 (98회) · 총동창회 제27대 이사</li>
-          <li>서울과학기술대학교 주택대학원 AMP 건축개발 과정 카도경인 32기 회장 (2026)</li>
-          <li>서울과학기술대학교 주택대학원 AMP 건축개발 과정 카도경인 총동문회 등산위원회 사무국장 (2027)</li>
-          <li>부천대학교 AMP 40기 (2027) 회장</li>
-          <li>유한대학교 AMP 6기 (2002) 수료</li>
-          <li>현) 부천시 중4동 지역사회보장협의체 위원</li>
-          <li>사)한국제이씨특우회 남부천 청년회의소(JC) 특우회 회장 (2025~2026)</li>
-          <li>사단법인 대한생활체육회파크골프협회 경기남부회 회장</li>
-          <li>사)한국청년회의소 남부천JC 회장 (2007)</li>
-          <li>전) KGM 오토매니저 (2024.01.~2025.12.)</li>
-          <li>쌍용자동차 판매장인 선정 (2001.1.~2005.1. 누계판매 445대 · 전국 6위 2005.2.)</li>
-        </ul>
+        <div class="career-groups sy-anchor" id="aboutCareer">
+          <div class="career-group">
+            <h4 class="career-cat-title">🚗 자동차 · 신차 판매</h4>
+            <ul class="career-list">
+              <li>전) KGM 오토매니저 (2024.01.~2025.12.)</li>
+              <li>쌍용자동차 판매장인 선정 (2001.01.~2005.01.)<br><span class="career-sub">누계판매 445대 · 전국 6위 (2005.02.)</span></li>
+            </ul>
+          </div>
+          <div class="career-group">
+            <h4 class="career-cat-title">🏛️ 의정 · 공공 · 지역사회</h4>
+            <ul class="career-list">
+              <li>현) 부천시 중4동 지역사회보장협의체 위원</li>
+              <li>전) 제21기 민주평화통일자문회의 부천시협의회 기획홍보분과위원장</li>
+              <li>전) 부천시의회 의원 (2018~2022)<br><span class="career-sub">재정문화·도시교통·의회운영위원회 간사</span></li>
+            </ul>
+          </div>
+          <div class="career-group">
+            <h4 class="career-cat-title">🏢 경영 · 기업 · 인증</h4>
+            <ul class="career-list">
+              <li>현) (주)한국장애인인력지원(KODPS · 사회적기업) 이사</li>
+              <li>전) 한국기업인증원(KOCI) ISO 국제선임심사원<br><span class="career-sub">ISO 9001 · 14001 · 45001</span></li>
+              <li>전) (주)퀀텀센싱 전무</li>
+              <li>전) (주)태영전력 경영기획이사<br><span class="career-sub">신·재생에너지 전문 기업</span></li>
+            </ul>
+          </div>
+          <div class="career-group">
+            <h4 class="career-cat-title">🎓 학력 · 동문회</h4>
+            <ul class="career-list">
+              <li>부천대학교 AMP 40기 회장 (2027)</li>
+              <li>서울과학기술대학교 주택대학원 AMP 건축개발 과정<br><span class="career-sub">카도경인 총동문회 등산위원회 사무국장 (2027)</span></li>
+              <li>서울과학기술대학교 주택대학원 AMP 건축개발 과정<br><span class="career-sub">카도경인 32기 회장 (2026)</span></li>
+              <li>연세대학교 행정대학원 지방자치·도시행정과 석사 (98회)<br><span class="career-sub">총동창회 제27대 이사</span></li>
+              <li>유한대학교 AMP 6기 수료 (2002)</li>
+            </ul>
+          </div>
+          <div class="career-group">
+            <h4 class="career-cat-title">🤝 단체 · 사회활동</h4>
+            <ul class="career-list">
+              <li>현) 부천성곡장학회 회원</li>
+              <li>현) 부천시 재향군인회 이사</li>
+              <li>현) 자연보호 부천시협의회 자문위원</li>
+              <li>사단법인 대한생활체육회파크골프협회 경기남부회 회장</li>
+              <li>사)한국제이씨특우회 남부천 청년회의소(JC) 특우회 회장 (2025~2026)</li>
+              <li>전) 부천환경지킴이 사무총장</li>
+              <li>사)한국청년회의소 남부천JC 회장 (2007)</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <div class="cert-gallery sy-anchor" id="certGallery">

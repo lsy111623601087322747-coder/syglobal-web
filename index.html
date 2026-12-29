@@ -1858,7 +1858,7 @@
     .cg-addr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
     .cg-addr-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
     .cg-addr-note.err { color: #F3C1B4; }
-    /* 동행 미팅 장소 (3·4단계·패키지 현장 이동 시) — 7번 .cg-block */
+    /* 동행 미팅 장소 (현장 동행·패키지 현장 이동 시) — 7번 .cg-block */
     #cgMeetBox[hidden] { display: none; }
     .cg-meet-opts { display: grid; gap: 6px; }
     .cg-meet-opt {
@@ -2734,10 +2734,9 @@
         <div class="cg-portal-title">🚗 카고수 (신차 구매동행)</div>
         <p class="cg-portal-desc">특정 영업소·금융사 제휴 수수료 없는 <strong>정액제 독립 자문·동행</strong> 서비스. 영업사원을 만나기 전에 내 편에서 차종·견적·계약·출고를 함께 봅니다.</p>
         <ul class="cg-portal-list">
-          <li><strong>1단계</strong> 차종·예산·유지비 맞춤 상담 리포트 (10가지 항목 · 당일~4시간)</li>
-          <li><strong>2단계</strong> 견적 비교·정리 — 수령 견적 3장 숨은 비용·금리 X-Ray (24시간 이내)</li>
-          <li><strong>3단계</strong> 매장 동행 (4~6시간) · <strong>4단계</strong> 출고 확인 동행 (1.5~3시간)</li>
-          <li><strong>4코스 정가</strong> 평일 5 / 15 / 45 / 60만 원 · 주말 7 / 20 / 55 / 75만 원 (VAT 포함 · 전액 일시불)</li>
+          <li><strong>신차 풀 리포트</strong> 10가지 맞춤 항목 · 제원/할부/납기 비교 · 견적서 3장 X-Ray (정가 15만 → 런칭 특가 10만 원 · 비대면)</li>
+          <li><strong>현장 동행</strong> 매장·시승·계약·출고 확인 동행 (기본 2시간 · 평일 20만 / 야간·주말 25만 원)</li>
+          <li><strong>발송 · 신청</strong> PDF 영업일(09:00~18:00) 접수분 당일 발송 · 상세 요금 계산기는 cargosu.sy-global.kr</li>
           <li>비용 계산기 · 예약 달력 · 계좌이체 / 신용카드·간편결제 선택 · 상담 신청</li>
         </ul>
         <a class="btn btn-gold cg-portal-cta" href="https://cargosu.sy-global.kr" target="_blank" rel="noopener">카고수 전용 홈페이지 바로가기 →</a>
@@ -3747,7 +3746,7 @@
     lbClose.addEventListener("click", () => lb.classList.remove("open"));
     lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
 
-    // 카고수 1~4단계 서비스 샘플 탭 전환
+    // 카고수 서비스 샘플 탭 전환
     document.querySelectorAll(".sample-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         const targetId = tab.getAttribute("data-sp");
